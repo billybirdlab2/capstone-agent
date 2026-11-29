@@ -22,3 +22,16 @@ eval/runs/
 *.pem
 *.key
 .python-version
+
+# ME295 private study outputs
+/lab4-private/
+/lab4_agent/course_v2/private/
+/lab4_agent/course_v2/snapshots/
+/lab4_agent/course_v2/study/
+/lab4_agent/course_v2/ME295_Lab4_Execution_Kit_v1_2/
+**/offline_only/
+**/DEMO_PRIVATE.html
+**/LOCAL_TRACE_VIEWER.html
+**/ME295_Lab4_Return_*.zip
+**/reference_review_completed.csv
+**/__pycache__/

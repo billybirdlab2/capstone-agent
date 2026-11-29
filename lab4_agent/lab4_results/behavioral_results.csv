@@ -1,0 +1,11 @@
+test,group,source,layer,status,observation
+legacy,known_answer,archived_replay,independent verifier,PASS,Original verifier exit 0; 14/14 PASS lines
+c03,known_answer,archived_research,independent reference join,PASS,Native 0; DINO 4; loc 1/19; category 1/19
+c09,known_answer,archived_research,qualification gate,PASS,Gate blocked 1; remove pass 5; restart blocked 1; overall BLOCKED
+menu,invariance,derived_permutation,action validator,PASS,3 options checked in both orders
+geometry,invariance,synthetic_fixture,geometry evaluator,PASS,Localized 2; category matches 1; references 2; compared all assignment IDs and IoUs
+visibility,directional,synthetic_fixture,temporal tool,PASS,Visible non-refresh frames 1 -> 0; scheduled denominator 2
+gate,directional,synthetic_fixture,qualification gate,PASS,Required component perturbation: PASS -> BLOCKED
+feedback,trajectory,fresh_research_replay,harness,PASS,diagnose C09 verified; zero-call replay; original steps SHA 4a0cefe6e3141e013d2bd2c4beb799e1deb6b5cffbd620ceb548bce86edff290
+barriers,barrier,synthetic_fault_injection,harness,PASS,"v1.2 targeted five barrier regressions, exit 0"
+missing,barrier,synthetic_fault_injection,harness,PASS,NEEDS_HUMAN; missing_or_invalid_artifact; 1 tool attempted; error receipt 41d1b7fe6d24dad8d9a957c9efd9a05c348bd95a3f6be4b08d4d8040ca588661

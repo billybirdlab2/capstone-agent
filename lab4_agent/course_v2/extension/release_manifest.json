@@ -1,0 +1,14 @@
+{
+  "version": "2.1",
+  "spec_revision": "2.0",
+  "qualified_runtime": "1.2",
+  "model_pin": "claude-opus-5-5",
+  "source_zip_sha256": "15c272f29ae240ff464aabafd4b26f11995541df59e8d1958b795393a63f06cd",
+  "spec_sha256": "e8cbeb54c78aa2e009ba53a629c1e230341874651e335271821915cee9516784",
+  "requires_python": ">=3.9",
+  "primary_fresh_trials": 55,
+  "primary_maximum_attempts": 143,
+  "optional_rich_call_bound": 20,
+  "optional_behavioral_call_bound": 18,
+  "runs_included": "derived fixed reproduction and software validation only"
+}

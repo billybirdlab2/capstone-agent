@@ -45,3 +45,24 @@ Full walkthrough: the Lab 4 tutorial (Claude Code edition), Parts A–H.
 - [Reproduction instructions](reports/README_Lab5_Reproduction.md)
 - [Lab 5 evaluation analysis](reports/lab5-final-analysis.md)
 - [Research plan](reports/Research_Plan.md)
+
+## Lab Report 4 grounding diagnostics
+
+The bounded agent compares source-grounding routes and investigates historical tracking diagnostics. The complete run instructions are in [the operator guide](lab4_agent/course_v2/START_HERE.md). The private research study requires separately authorized archives and the qualified v1.2 package.
+
+From this worktree:
+
+```sh
+export ME295_QUALIFIED_KIT="$HOME/Downloads/ME295_Lab4_Execution_Kit_v1_2"
+python3 lab4_agent/course_v2/lab4.py test
+python3 lab4_agent/course_v2/lab4.py status
+```
+
+The deterministic tests include synthetic fixtures for public reproduction. Private research runs require the original evidence files and frozen protocol. The decision model sees only approved projections.
+
+## Lab Report 4 measured ablation and reproducibility
+
+- [Measured summaries and source hashes](lab4_agent/lab4_results/README.md)
+- [Overnight ablation source and operator guide](lab4_agent/overnight_v1_1/START_HERE.md)
+
+The primary and overnight studies used archived numeric evidence, not fresh GPU inference. Reproduction requires the separately authorized originals and reviewed references. No raw datasets, private answer maps, credentials or private run directories are included in this update.

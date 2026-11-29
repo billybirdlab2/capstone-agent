@@ -25,3 +25,11 @@ This note was prepared from the uploaded index. The student must inspect the cit
 - Audit (lab3_route_demo/report/LAB3_EVIDENCE_AUDIT.md): 8/8 decision→receipt chains PASS; metrics reproduced from raw boxes with two matchers;
   4 native rows differ from archive in summed IoU by ≤ 6.9e-4 (cause unverified); R03 DINO prompt provenance unverified.
 - Blocked/next: repeated runs, frozen rule baseline, held-out evaluation, category consistency, SAM 3 route, GPU-cost measurement.
+
+## Lab Report 4 evidence update
+
+Snapshot 20261129T064945930895Z; primary trial states SEALED 141, SEALED_TECHNICAL_FAILURE 1. Reviewed claims require the matching independent audit and human verification. Remaining work includes semantic predicate and held-out rule evaluation.
+
+## 2026-11-29 — Lab Report 4 completed experiments
+
+Primary: 87 fixed trials, 55 fresh attempts (54 technically successful), 19 verified feedback sequences; 24/25 repeated technical passes and 10/10 deterministic checks. Rich: 13/15 sealed; two not run after invalid decisions. Overnight: 168/168 verified and 44 supported; deterministic finalization improved both encoding arms but the fixed checklist remained strongest. Remaining: human MAST classification, held-out grounding/semantic validation and ILP integration. See `lab4_agent/lab4_results/README.md`.

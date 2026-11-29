@@ -1,0 +1,2 @@
+# Python >=3.9 standard library. No pip installation for the research, audit or return workflow.
+# The qualified local Claude Code executable is needed only for fresh decisions.

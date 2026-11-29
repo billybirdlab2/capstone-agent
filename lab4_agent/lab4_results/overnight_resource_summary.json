@@ -1,0 +1,32 @@
+{
+  "all": {
+    "cost_coverage": 0.8545454545454545,
+    "cost_records": 282,
+    "model_calls_attempted": 330,
+    "model_calls_reserved": 330,
+    "model_calls_unknown": 0,
+    "reported_cost_usd": 2.194168,
+    "reported_input_tokens": null,
+    "reported_output_tokens": null
+  },
+  "qualification": {
+    "cost_coverage": 1.0,
+    "cost_records": 2,
+    "model_calls_attempted": 2,
+    "model_calls_reserved": 2,
+    "model_calls_unknown": 0,
+    "reported_cost_usd": 0.0111616,
+    "reported_input_tokens": 4,
+    "reported_output_tokens": 34
+  },
+  "research": {
+    "cost_coverage": 0.8536585365853658,
+    "cost_records": 280,
+    "model_calls_attempted": 328,
+    "model_calls_reserved": 328,
+    "model_calls_unknown": 0,
+    "reported_cost_usd": 2.1830064,
+    "reported_input_tokens": null,
+    "reported_output_tokens": null
+  }
+}

@@ -1,0 +1,122 @@
+ME295 OVERNIGHT ABLATION KIT v1.0
+Executed release validation, Linux with Python 3.12. All provider-side behavior in this build test was simulated locally.
+
+Original course suite 60/60. Overnight suite 36/36. Total 96/96.
+Full simulated campaign: 168/168 verified slots, 17/17 verified baselines, 422 booked simulated calls, two-format qualification and live-style pilot path, zero integrity failures.
+The owner launch entry point also completed the real subprocess transport chain using a local CLI stand-in and exported the final ZIP.
+Authenticated Claude calls made here: 0. Live Claude and the original owner-specific private freeze are qualified on RosiMac.
+
+Test runner output (private temporary paths and fixture archive names omitted).
+OFFLINE REHEARSAL PASS | 168/168 verified | 17 baselines | 422 simulated calls | ZIP checked
+COURSE KIT
+test_count_only_and_qualification_without_invented_frames (test_runner.EngineContracts.test_count_only_and_qualification_without_invented_frames) ... ok
+test_fresh_only_when_explicit_and_research_fixture_never_enabled (test_runner.EngineContracts.test_fresh_only_when_explicit_and_research_fixture_never_enabled) ... ok
+test_geometry_and_temporal_selection_and_replay (test_runner.EngineContracts.test_geometry_and_temporal_selection_and_replay) ... ok
+test_group_leakage (test_runner.EngineContracts.test_group_leakage) ... ok
+test_hidden_fields_rejected_before_experiment (test_runner.EngineContracts.test_hidden_fields_rejected_before_experiment) ... ok
+test_invalid_future_or_uncommitted_record (test_runner.EngineContracts.test_invalid_future_or_uncommitted_record) ... ok
+test_invalid_model_decision_is_retained_and_fails_closed (test_runner.EngineContracts.test_invalid_model_decision_is_retained_and_fails_closed) ... ok
+test_model_actions_are_selected_after_actual_evidence (test_runner.EngineContracts.test_model_actions_are_selected_after_actual_evidence) ... ok
+test_normalized_geometry_and_unknown_category (test_runner.EngineContracts.test_normalized_geometry_and_unknown_category) ... ok
+test_path_escape_and_digest_tamper (test_runner.EngineContracts.test_path_escape_and_digest_tamper) ... ok
+test_recorded_results_are_non_overwriting_and_detect_changed_bytes (test_runner.EngineContracts.test_recorded_results_are_non_overwriting_and_detect_changed_bytes) ... ok
+test_single_decision_comparator_and_exhausted_budget (test_runner.EngineContracts.test_single_decision_comparator_and_exhausted_budget) ... ok
+test_tools_recompute_counts_only_on_committed_rows (test_runner.EngineContracts.test_tools_recompute_counts_only_on_committed_rows) ... ok
+test_environment_allowlist (test_transport.TransportTests.test_environment_allowlist) ... ok
+test_fenced_json (test_transport.TransportTests.test_fenced_json) ... ok
+test_guarded_argv_retains_all_restrictions (test_transport.TransportTests.test_guarded_argv_retains_all_restrictions) ... ok
+test_login_failure_classification (test_transport.TransportTests.test_login_failure_classification) ... ok
+test_mock_transport_probes_and_error_receipt (test_transport.TransportTests.test_mock_transport_probes_and_error_receipt) ... ok
+test_reject_multi_turn (test_transport.TransportTests.test_reject_multi_turn) ... ok
+test_unsupported_guard_rejected (test_transport.TransportTests.test_unsupported_guard_rejected) ... ok
+Ran 20 tests in 0.603s
+OK
+test_absent_fresh_results_never_produce_a_pass (test_behavioral.BehaviorTests.test_absent_fresh_results_never_produce_a_pass) ... ok
+test_feedback_requires_next_packet_to_contain_verified_result (test_behavioral.BehaviorTests.test_feedback_requires_next_packet_to_contain_verified_result) ... ok
+test_menu_permutation_replay_cap_and_denominator (test_behavioral.BehaviorTests.test_menu_permutation_replay_cap_and_denominator) ... ok
+test_review_retains_missing_and_classifies_technical_cause_separately (test_course_audit.TestSamplingAndReview.test_review_retains_missing_and_classifies_technical_cause_separately) ... ok
+test_sample_blind_order_and_missing (test_course_audit.TestSamplingAndReview.test_sample_blind_order_and_missing) ... ok
+test_unknown_cost_and_no_interval (test_course_audit.TestSamplingAndReview.test_unknown_cost_and_no_interval) ... ok
+test_model_tool_next_model_packet_on_fixture (test_course_audit.TestTraceReconstruction.test_model_tool_next_model_packet_on_fixture) ... ok
+test_resealed_packet_with_legal_but_fabricated_observation_detected (test_course_audit.TestTraceReconstruction.test_resealed_packet_with_legal_but_fabricated_observation_detected) ... ok
+test_transport_failure_preserved (test_course_audit.TestTraceReconstruction.test_transport_failure_preserved) ... ok
+test_atomic_and_contained (test_protocol.TestProtocol.test_atomic_and_contained) ... ok
+test_duplicate_nonfinite_and_unknown (test_protocol.TestProtocol.test_duplicate_nonfinite_and_unknown) ... ok
+test_wilson_edges (test_protocol.TestProtocol.test_wilson_edges) ... ok
+test_gate_authority (test_rich_diagnostics.RichTests.test_gate_authority) ... ok
+test_gate_override_unseen_choice_fails (test_rich_diagnostics.RichTests.test_gate_override_unseen_choice_fails) ... ok
+test_overwrite_tamper_and_hidden_extra (test_rich_diagnostics.RichTests.test_overwrite_tamper_and_hidden_extra) ... ok
+test_single_decision_completes_fixed_checklist (test_rich_diagnostics.RichTests.test_single_decision_completes_fixed_checklist) ... ok
+test_temporal_cutoffs_and_independent_scoring (test_rich_diagnostics.RichTests.test_temporal_cutoffs_and_independent_scoring) ... ok
+test_trajectory_replay_and_score_without_semantic_labels (test_rich_diagnostics.RichTests.test_trajectory_replay_and_score_without_semantic_labels) ... ok
+test_unreviewed_has_no_synthetic_labels (test_rich_diagnostics.RichTests.test_unreviewed_has_no_synthetic_labels) ... ok
+test_optional_raw_n25_strings_and_paths_are_excluded (test_submission.SubmissionTests.test_optional_raw_n25_strings_and_paths_are_excluded) ... ok
+test_owner_review_requires_real_booleans_and_study_digest (test_submission.SubmissionTests.test_owner_review_requires_real_booleans_and_study_digest) ... ok
+test_package_rejects_unlisted_files_or_tampered_content (test_submission.SubmissionTests.test_package_rejects_unlisted_files_or_tampered_content) ... ok
+test_presence_of_templates_cannot_justify_completion (test_submission.SubmissionTests.test_presence_of_templates_cannot_justify_completion) ... ok
+Ran 23 tests in 0.052s
+OK
+test_bad_existing_seal_is_an_integrity_error (test_interruptions.InterruptedWorkflow.test_bad_existing_seal_is_an_integrity_error) ... ok
+test_collection_filters_unsealed_private_output (test_interruptions.InterruptedWorkflow.test_collection_filters_unsealed_private_output) ... ok
+test_older_compatible_looking_schedule_kept_separate (test_interruptions.InterruptedWorkflow.test_older_compatible_looking_schedule_kept_separate) ... ok
+test_torn_final_is_quarantined_without_rewriting_original (test_interruptions.InterruptedWorkflow.test_torn_final_is_quarantined_without_rewriting_original) ... ok
+test_bounded_fresh_primary (test_workflow.OperatorWorkflow.test_bounded_fresh_primary) ... ok
+test_no_intentional_overwrite (test_workflow.OperatorWorkflow.test_no_intentional_overwrite) ... ok
+test_preexisting_stage_reuse (test_workflow.OperatorWorkflow.test_preexisting_stage_reuse) ... ok
+test_rejected_spend_does_not_invoke_adapter (test_workflow.OperatorWorkflow.test_rejected_spend_does_not_invoke_adapter) ... ok
+test_status_separates_valid_escalation_from_failed_decision (test_workflow.OperatorWorkflow.test_status_separates_valid_escalation_from_failed_decision) ... ok
+Ran 9 tests in 0.008s
+OK
+test_cardinality_precedes_perfect_pair (__main__.Matching.test_cardinality_precedes_perfect_pair) ... ok
+test_duplicates_use_each_object_once (__main__.Matching.test_duplicates_use_each_object_once) ... ok
+test_max_sum_after_cardinality_and_separate_category (__main__.Matching.test_max_sum_after_cardinality_and_separate_category) ... ok
+test_small_graphs_against_permutation_search (__main__.Matching.test_small_graphs_against_permutation_search) ... ok
+test_threshold_unknowns_and_empty_denominator (__main__.Matching.test_threshold_unknowns_and_empty_denominator) ... ok
+test_ties_ignore_input_order (__main__.Matching.test_ties_ignore_input_order) ... ok
+test_fixture_full_route_and_tamper (__main__.SealedIntegration.test_fixture_full_route_and_tamper) ... ok
+test_wrong_frame_and_missing_reference (__main__.SealedIntegration.test_wrong_frame_and_missing_reference) ... ok
+Ran 8 tests in 0.070s
+OK
+OVERNIGHT UNIT TESTS
+test_authorized_clock_is_bound_to_ledger (test_campaign.CampaignContracts.test_authorized_clock_is_bound_to_ledger) ... ok
+test_cost_coverage_and_cost_stop (test_campaign.CampaignContracts.test_cost_coverage_and_cost_stop) ... ok
+test_critical_and_repeated_transient_block (test_campaign.CampaignContracts.test_critical_and_repeated_transient_block) ... ok
+test_deadline_includes_idle_and_outer_timeout (test_campaign.CampaignContracts.test_deadline_includes_idle_and_outer_timeout) ... ok
+test_guarded_subprocess_and_both_encodings_offline (test_campaign.CampaignContracts.test_guarded_subprocess_and_both_encodings_offline) ... ok
+test_incomplete_first_block_never_rebooked (test_campaign.CampaignContracts.test_incomplete_first_block_never_rebooked) ... ok
+test_invalid_answer_is_a_scientific_outcome (test_campaign.CampaignContracts.test_invalid_answer_is_a_scientific_outcome) ... ok
+test_locks_are_exclusive_and_release_on_exit (test_campaign.CampaignContracts.test_locks_are_exclusive_and_release_on_exit) ... ok
+test_pair_and_individual_allowance (test_campaign.CampaignContracts.test_pair_and_individual_allowance) ... ok
+test_reservation_precedes_subprocess_and_is_never_refunded (test_campaign.CampaignContracts.test_reservation_precedes_subprocess_and_is_never_refunded) ... ok
+test_tamper_detected (test_campaign.CampaignContracts.test_tamper_detected) ... ok
+test_balanced_schedule_every_profile (test_plan.SourcesAndDesign.test_balanced_schedule_every_profile) ... ok
+test_blinding_and_schema_of_all_twelve_fixtures (test_plan.SourcesAndDesign.test_blinding_and_schema_of_all_twelve_fixtures) ... ok
+test_changed_case_reference_schedule_and_code_fail_closed (test_plan.SourcesAndDesign.test_changed_case_reference_schedule_and_code_fail_closed) ... ok
+test_original_lock_and_typed_review_validated_together_offline (test_plan.SourcesAndDesign.test_original_lock_and_typed_review_validated_together_offline) ... ok
+test_qualified_import_accepts_root_alias_and_rejects_member_symlink (test_plan.SourcesAndDesign.test_qualified_import_accepts_root_alias_and_rejects_member_symlink) ... ok
+test_source_read_only_and_missing_owner_lock_not_fabricated (test_plan.SourcesAndDesign.test_source_read_only_and_missing_owner_lock_not_fabricated) ... ok
+test_synthetic_checksum_and_original_ambiguous_limitation (test_plan.SourcesAndDesign.test_synthetic_checksum_and_original_ambiguous_limitation) ... ok
+test_all_controls_fixed_and_hybrid_known_outcomes (test_policy.PolicyContracts.test_all_controls_fixed_and_hybrid_known_outcomes) ... ok
+test_explicit_model_abstention_is_respected (test_policy.PolicyContracts.test_explicit_model_abstention_is_respected) ... ok
+test_historical_A_packets_and_B_object_order_every_case (test_policy.PolicyContracts.test_historical_A_packets_and_B_object_order_every_case) ... ok
+test_historical_control_replays_model_after_two_inspections (test_policy.PolicyContracts.test_historical_control_replays_model_after_two_inspections) ... ok
+test_indexes_types_round_trip_stale_menus_and_repeated_inspection (test_policy.PolicyContracts.test_indexes_types_round_trip_stale_menus_and_repeated_inspection) ... ok
+test_inspecting_probe_steps_cannot_rescue_hybrid (test_policy.PolicyContracts.test_inspecting_probe_steps_cannot_rescue_hybrid) ... ok
+test_original_adapter_objects_and_integer_end_to_end_offline (test_policy.PolicyContracts.test_original_adapter_objects_and_integer_end_to_end_offline) ... ok
+test_packet_schema_blocked_before_call (test_policy.PolicyContracts.test_packet_schema_blocked_before_call) ... ok
+test_pinned_adapter_parser_rejects_invalid_json (test_policy.PolicyContracts.test_pinned_adapter_parser_rejects_invalid_json) ... ok
+test_quarantines_model_and_provider_failures_and_never_logs_raw (test_policy.PolicyContracts.test_quarantines_model_and_provider_failures_and_never_logs_raw) ... ok
+test_replay_independently_rejects_faulty_hybrid_and_synthetic_checklist_math (test_policy.PolicyContracts.test_replay_independently_rejects_faulty_hybrid_and_synthetic_checklist_math) ... ok
+test_replay_rejects_changed_source_evidence_even_if_trace_resealed (test_policy.PolicyContracts.test_replay_rejects_changed_source_evidence_even_if_trace_resealed) ... ok
+test_visibility_only_permutation_missing_and_contradictory_evidence (test_policy.PolicyContracts.test_visibility_only_permutation_missing_and_contradictory_evidence) ... ok
+test_partial_zip_replay_and_blocked_checksum (test_reporting.ReportingTests.test_partial_zip_replay_and_blocked_checksum) ... ok
+test_private_and_extra_members_rejected (test_reporting.ReportingTests.test_private_and_extra_members_rejected) ... ok
+test_statistics_missing_matched_slots (test_reporting.ReportingTests.test_statistics_missing_matched_slots) ... ok
+test_technical_failure_cannot_earn_synthetic_abstention (test_reporting.ReportingTests.test_technical_failure_cannot_earn_synthetic_abstention) ... ok
+test_wilson_and_unknown_cost (test_reporting.ReportingTests.test_wilson_and_unknown_cost) ... ok
+Ran 36 tests in 0.949s
+OK
+OFFLINE REHEARSAL PASS | 168/168 verified | 17 baselines | 422 simulated calls | ZIP checked
+
+
+V1.1 correction: 36/36 overnight unit tests passed after cost validation and parser changes. Explicit 1000 USD and no threshold accepted. Original v1.0 test records above are historical. Live provider testing requires owner execution.

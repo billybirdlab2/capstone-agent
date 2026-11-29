@@ -1,0 +1,70 @@
+{
+  "label": "OFFLINE MOCK EXAMPLE. Artificial fixture and scripted decisions. No Claude inference.",
+  "arm": "D",
+  "cohort": "synthetic",
+  "case_id": "S08",
+  "kind": "qualification",
+  "sequence": [
+    {
+      "event": "initial"
+    },
+    {
+      "event": "model_request"
+    },
+    {
+      "event": "decision",
+      "authority": "model",
+      "decision": {
+        "action": "inspect",
+        "reason": "resolve_question",
+        "target": "inspect_restart"
+      },
+      "index": 1
+    },
+    {
+      "event": "inspection_request",
+      "authority": "model",
+      "tool": "inspect_restart"
+    },
+    {
+      "event": "feedback",
+      "tool": "inspect_restart"
+    },
+    {
+      "event": "model_request"
+    },
+    {
+      "event": "decision",
+      "authority": "model",
+      "decision": {
+        "action": "inspect",
+        "reason": "resolve_question",
+        "target": "inspect_removal"
+      },
+      "index": 1
+    },
+    {
+      "event": "inspection_request",
+      "authority": "model",
+      "tool": "inspect_removal"
+    },
+    {
+      "event": "feedback",
+      "tool": "inspect_removal"
+    },
+    {
+      "event": "decision",
+      "authority": "harness",
+      "decision": {
+        "action": "needs_human",
+        "reason": "insufficient_evidence",
+        "target": null
+      },
+      "index": null
+    }
+  ],
+  "outcome": "NEEDS_HUMAN",
+  "replay_verified": true,
+  "inspections": 2,
+  "authenticated_live_calls": 0
+}

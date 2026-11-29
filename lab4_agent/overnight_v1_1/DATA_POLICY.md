@@ -1,0 +1,5 @@
+# Data sent and returned
+
+The research worker transmits only a reconstructed, validated menu and numeric archive observation packet, with the established scientific question, blinded case ID and fixed instruction. The original adapter runs in its guarded temporary directory using the established allowlisted authentication environment. The model cannot call tools directly. Python performs each permitted inspection on frozen evidence and supplies the resulting facts on the next turn. Credential values, private reference judgments, owner identifiers and raw media stay outside the packet.
+
+Signed-off reference bindings and synthetic truth mappings are used offline. Full traces and sealed receipts stay in the isolated private campaign. The export constructs each allowed member from approved fields, checks names and secret/path indicators, computes a manifest, reopens the archive and verifies counts. The HTML is self-contained. The owner reviews the resulting archive before sharing. No human MAST review is implied.
