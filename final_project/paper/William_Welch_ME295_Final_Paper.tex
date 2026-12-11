@@ -1,0 +1,152 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,booktabs,array}
+\usepackage{balance}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Toward Automated Safety Rules from Industrial Video: Evaluating Claude for Evidence Investigation},pdfauthor={William Welch}}
+\newcommand{\model}{\texttt{claude-opus-5-5}}
+\begin{document}
+\title{Toward Automated Safety Rules from Industrial Video:\\Evaluating Claude for Evidence Investigation}
+\author{\IEEEauthorblockN{William Welch}\IEEEauthorblockA{California Institute of Technology, Pasadena, California, USA}}
+\maketitle
+
+\begin{abstract}
+Automatically generating safety rules from industrial video requires identifying recurring interactions among workers, vehicles, and equipment. A rule concerning worker--vehicle encounters, for example, depends on reliable observations of where each participant was and how its position changed. Video perception pipelines can miss objects or retain tracker identities at times when no object location is visible, leaving the evidence for such interactions incomplete. We evaluate Claude as a tool-using research agent that investigates these gaps by choosing among stored object-detection results and requesting tracker records. Two separate retrospective studies compare its choices with fixed Python procedures. In 14 frames containing 205 human-reviewed object appearances, Claude using inspection feedback selected boxes matching 33 objects; a conditional Python policy matched 36. Across repeated questions about tracking evidence, workflows with Python-generated conclusions answered 26 of 60 questions correctly after inspecting the required records, compared with four of 60 for workflows with Claude-generated conclusions. The experiments also revealed frequent tool-command failures and source selections without verified object matches. These findings suggest using language models to direct evidence collection while deterministic checks establish which observations can support later automated safety-rule discovery.
+\end{abstract}
+\begin{IEEEkeywords}
+industrial video, safety-rule discovery, visual grounding, object tracking, research agents, tool-use reliability
+\end{IEEEkeywords}
+
+\section{Introduction}
+Industrial video records how people and machinery share a work environment. An automated system could analyze repeated interactions in these recordings and propose safety rules describing, for example, the conditions under which a vehicle should yield when a worker enters a shared travel lane. To derive a rule from video rather than from a designer's assumptions, the system must first establish what occurred: which worker and vehicle were present, where they appeared at successive times, and whether their paths approached or crossed. The proposed rule would ultimately need supporting examples tied to those observations.
+
+Reconstructing such interactions presents an earlier research problem. An object detector may miss a worker in one frame, and a tracker may continue reporting an identity even though its output contains no visible object location at that time. Either failure can leave an apparent trajectory with unmeasured intervals. Before analyzing a near encounter, a researcher must determine whether another detection output supplies the missing location and whether tracker records justify the continuity of an object's observed path.
+
+These investigations motivated our evaluation of Claude as a research agent. A tool-using model can decide which existing record to inspect, use the returned observation to guide another request, and explain its conclusion. Its potential benefit is adaptability: unfamiliar failures may call for different evidence than a fixed checklist anticipates. Its outputs are useful to the larger safety-rule project only insofar as they produce accurate object locations or conclusions traceable to recorded measurements.
+
+We examine that proposition in two separate studies of archived perception data. The \emph{grounding study} asks whether Claude can choose a useful saved set of object locations for a frame; a human-reviewed object inventory measures the quality of that choice. The \emph{tracking study} asks whether Claude can obtain the records needed to explain missing location evidence or the status of a tracking acceptance check; a fixed answer and required-record list measure the completeness of the investigation. We compare both with deterministic alternatives and study failures across repeated runs. The experiments evaluate these upstream research tasks, which supply distinct forms of evidence for future automatic safety-rule generation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+ font=\footnotesize,
+ stagebox/.style={draw=black!60,rounded corners=1.5pt,align=left,text width=7.1cm,inner sep=4.2pt},
+ arrow/.style={-{Latex[length=1.7mm]},semithick}]
+\node[stagebox] (video) {\textbf{Industrial video}: recorded workers, vehicles, and equipment};
+\node[stagebox,below=3mm of video,fill=blue!6] (loc) {\textbf{Locations in individual frames}: select and check object detections (grounding study)};
+\node[stagebox,below=3mm of loc,fill=blue!6] (track) {\textbf{Locations across time}: examine masks and tracker records (tracking study)};
+\node[stagebox,below=3mm of track,fill=black!3] (rule) {\textbf{Interaction evidence}: identify repeated encounters and formulate candidate safety rules (larger research goal)};
+\draw[arrow] (video.south)--(loc.north);
+\draw[arrow] (loc.south)--(track.north);
+\draw[arrow] (track.south)--(rule.north);
+\end{tikzpicture}
+\caption{Research motivation. The two archived studies independently evaluate the highlighted prerequisites for later interaction analysis and rule generation.}
+\label{motivation}
+\end{figure}
+
+\section{Evidence and Research-Agent Workflow}
+\subsection{What the perception records represent}
+A detector proposes an object's image location as a bounding box, while segmentation describes the visible object pixels as a mask. A tracker associates observations with an object identity across frames. A timestamped series of verified locations can then support image-plane descriptions of an interaction. Physical separation and speed require additional information about camera geometry and timing.
+
+The study began with two concrete observations. In one recorded image containing 19 human-reviewed objects, the original detection output supplied zero bounding boxes. A previously computed alternative supplied four proposals, one of which agreed with a reviewed object's location and category. In a separate three-frame tracking example, both saved tracking configurations recorded identity counts of 1, 1, and 2, but visible-mask counts of 1, 0, and 2. In the middle frame, the tracker retained an identity but supplied no visible location. The first example motivates comparing detection sources; the second motivates examining tracking evidence before treating a position as observed.
+
+Grounding DINO provides text-conditioned object proposals~\cite{dino}, and SAM~2 refines regions and produces segmentation masks~\cite{sam}. Our tests use outputs already saved from perception methods, allowing controlled comparison of evidence choices. Claude acts through a controller that presents a question, permitted read-only inspection actions, and observations returned so far. Claude can request another record, provide a selection or answer, or defer. The controller validates each request and records the sequence. Independent references remain outside the model's view. This action--observation pattern follows tool-using agent research such as ReAct~\cite{react}; assessing the actions and completed tasks, as emphasized by AgentBench~\cite{agentbench}, is particularly important when the agent's conclusions are used as scientific evidence.
+
+\subsection{Choosing evidence for object locations}
+The grounding task tests a specific research decision: when several methods have processed the same image, \emph{which saved result should supply the candidate locations for subsequent tracking?} For each frame, the available choices are the original detector's boxes, boxes refined from those proposals with SAM~2, and an alternative set proposed by Grounding DINO and refined with SAM~2. Each policy selects one complete set for the frame, making its choice directly comparable with other policies.
+
+Claude initially receives the original result's availability and box count. An inspection reveals an alternative result's availability, number of boxes, and eligibility for selection. These summaries can indicate that a source is empty or worth examining; they contain no image pixels or box geometry. We evaluate whether choosing from such inexpensive summaries improves the final spatial evidence. Human-reviewed locations are used only afterward to score the selected result.
+
+We test the original detector alone, a single Claude decision, Claude with feedback from up to two requested inspections, and two deterministic rules. One fixed rule inspects both alternatives and chooses an eligible observed set with the most boxes. A \emph{conditional fallback} inspects the SAM~2 refinement when original boxes exist; when the original result is empty, it inspects the Grounding DINO alternative. It then selects the eligible result or defers to review. Each inspection reads one cached summary; a model call requests a Claude decision. Matching requires a selected box and a reviewed box to overlap at intersection-over-union of at least 0.50, with at most one match per reviewed object. We also count matches that agree in object category. The resulting fraction describes coverage of the reviewed object inventory.
+
+\subsection{Investigating interruptions in tracking evidence}
+A second task addresses a different prerequisite for safety analysis: \emph{when does a tracked identity have a measured location, and which records explain a missing one?} Five questions from archived tracking experiments provide tests. One asks which acceptance check blocked a run, requiring both an object-removal check and a restart check. Another examines whether registered identities retained visible masks in the middle of a three-frame sequence. The remaining three compare visible masks from two tracking configurations on frames between their initialization or refresh updates. These questions determine which time points have usable position observations and whether recorded checks permit a trustworthy tracker result.
+
+Each question has a fixed reference answer and a list of records needed to justify it. An \emph{evidence-supported answer} must agree with that answer \emph{and} follow an inspection sequence that reads every required record. For instance, the historical run's removal check passed while its restart check was blocked. Concluding which stage prevented qualification requires reading both records. This measure captures successful investigation of the evidence behind an answer, rather than correctness of its wording alone.
+
+First, a Python checklist reads the specified records for each of the five questions. We then test one-decision and feedback-guided Claude attempts. To understand where investigation fails, we compare four bounded architectures: Claude requests actions either by a named JSON command or by selecting an entry from a numbered menu; the final answer comes either from Claude or from Python's interpretation of the inspected records. Every architecture receives six repeats of each historical question and 12 separate designed diagnostic controls. The Claude-finalized configurations allow up to three model calls, versus two for Python-finalized configurations; their interfaces and stopping conditions also differ. The results therefore describe the performance of \emph{complete workflows} under their specified conditions.
+
+\section{Experimental Results}
+\subsection{How many reviewed locations were recovered?}
+The source-selection policies were evaluated on 14 development frames from five scene groups, containing 205 human-reviewed object instances. Table~\ref{ground} reports how many reviewed locations were represented by the selected boxes. The original detector covered 32 instances. With feedback, Claude covered 33: in the frame where the original source returned zero boxes, Claude inspected the alternative four-box set and recovered one reviewed location. Its remaining selections matched the original source's coverage. The conditional Python fallback covered 36 instances, improving on Claude's selection on three frames.
+
+\begin{table}[t]\centering
+\caption{Object-location coverage on 14 frames (205 reviewed instances).}\label{ground}
+\small\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Reviewed matches}&\multicolumn{2}{c}{Resources}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy&Location&+ category&Reads&Model calls\\\midrule
+Original detector&32&20&0&0\\
+Claude, single decision&32&20&0&14\\
+Claude with feedback&33&21&3&17\\
+Inspect both sources&33&21&28&0\\
+Conditional Python&\textbf{36}&\textbf{22}&14&0\\\bottomrule
+\end{tabular}
+\end{table}
+
+Even the strongest policy matched fewer than one in five reviewed object instances. This limited coverage is consequential for reconstructing worker--vehicle interactions: most annotated positions would still be unavailable to a downstream trajectory estimator. Claude showed one useful response to an empty initial result, while the fixed conditional rule recovered more positions overall. The resource columns document how the policies used cached reads and Claude decisions; a complete time or monetary cost comparison requires comparable accounting for both kinds of operation. Because the reviewed inventory is partial, these match counts establish coverage of reviewed instances rather than full-scene detector precision.
+
+\subsection{Could the investigator justify its tracking answers?}
+The fixed checklist answered all five historical tracking questions after reading their required records. Claude deferred on all five in the initial one-decision test. In the first feedback-guided series, it completed one supported investigation among three attempted questions; the other two attempts stopped after invalid actions. This led us to test whether a different tool interface or answer-generation method improved completion.
+
+\begin{table}[t]\centering
+\caption{Evidence-supported tracking answers for four complete agent workflows.}\label{arch}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcrr@{}}\toprule
+Tool request&Answer by&Call cap&Historical&Controls\\\midrule
+Named JSON&Claude&3&3/30&2/12\\
+Numbered menu&Claude&3&1/30&0/12\\
+Named JSON&Python&2&11/30&4/12\\
+Numbered menu&Python&2&15/30&8/12\\\bottomrule
+\end{tabular}
+\end{table}
+
+Among the 60 repeated historical investigations with Python generating conclusions from inspected records, 26 reached the reference answer with all required inspections. Claude-generated conclusions did so four times among 60 attempts. The independent fixed checklist resolved all five distinct historical questions and all 12 designed controls in one pass each. Thus, the records were sufficient to answer these questions, but the model-driven workflows frequently failed to complete the investigation. The varied call caps and stopping rules mean that the 26/60 versus 4/60 contrast measures whole-architecture performance.
+
+Across all 168 agent architecture attempts (including the designed controls), 44 achieved the evidence-supported outcome. Of the remaining 124, 48 ended with an invalid JSON response and 48 requested an action unavailable in the current menu. Another 19 deferred without qualifying for credit, eight lacked required observations, and one gave a wrong answer. The controller rejected invalid requests safely, but the high number of interrupted investigations made the agent's scientific utility unreliable. The saved error reports do not always isolate whether a rejected response originated in model generation, an adapter, or transport.
+
+\subsection{What repeated trials and human review revealed}
+We separately examined 25 repeated attempts drawn from 55 fresh study runs. All 25 satisfied the controller's trace contract, including controlled stops on invalid requests; 24 technically completed and 14 produced a valid decision after tool feedback. These three measures distinguish orderly execution from a model's ability to use an observation and finish the requested task.
+
+The author then reviewed 20 sampled traces using the MAST failure taxonomy~\cite{mast}. Five showed a specific failure, 12 had no particular audited failure established, and three remained inconclusive. Four failures were repeated choices of a box set matching none of four reviewed objects in one scene, revealing a weakness in accepting plausible source choices without geometric verification. The fifth involved a response that could not be parsed; its precise technical origin remained unresolved. In the inconclusive cases, a removal check passed while a restart check remained blocked, and the records did not establish how that partial result was used. The audit therefore complemented the aggregate counts with concrete examples of scientific and tool-interface failures.
+
+We also built a separate four-case diagnostic challenge in which a missing mask resulted from absent native output, loss during export, frame misalignment, or absent evidence. Different causes require different follow-up records. A continuity-only rule supported 0/4 explanations; always checking native output plus export records supported 3/4, and native output plus alignment records supported 1/4. After inspecting these examples, we wrote a conditional Python rule that chose the second record based on the first observation and solved 4/4. This post-hoc test clarifies why adaptive evidence gathering is an interesting capability to evaluate, while providing a strong scripted comparator for future cases.
+
+\section{Discussion and Next Experiment}
+Claude's behavior was informative in two different ways. In grounding, it responded productively to an empty detection result by asking to inspect another source. Yet the available summaries contained box counts rather than the spatial information needed to judge correctness. The four repeated zero-match choices found in the human audit illustrate that distinction: a source can appear promising in the agent's decision interface while providing no verified location for the objects under review. For this task, model-directed investigation can reveal an alternative to examine, while spatial acceptance requires a separate comparison with observations.
+
+Tracking exposed a problem with the investigation process itself. The records often contained an answer, as the fixed checklist demonstrated, but reaching that answer depended on issuing legal inspection requests and gathering all necessary observations. Nearly three-fifths of the 168 architecture trials ended on an invalid JSON response or an unavailable action, despite safeguards that prevented those requests from being executed. The historical record does not establish the origin of every malformed response; it does establish that the combined model--interface workflow frequently failed to finish. Separating exploratory evidence requests from the final, record-based decision improved outcomes in the tested configurations, although other configuration differences prevent assigning the entire gain to the finalizer.
+
+The four-case challenge clarifies what an adaptive investigator would have to contribute. A missing mask may originate in the native tracking output, the saving process, or the alignment of frame indices. A useful investigation reads the first record, notices what it reveals, and chooses a second record that distinguishes the remaining explanations. A conditional Python rule did exactly that on the four constructed cases. Its success shows that adaptive inspection can be implemented explicitly once the failure mechanisms are known. Claude's potential value lies in selecting productive follow-up checks when the relevant mechanism or observation path has not already been encoded in a rule; that ability now needs an independent test.
+
+The connection to safety-rule discovery is concrete. Consider a recorded sequence in which a worker enters a lane used by moving vehicles. An automatic rule-discovery system would first need positions identifying the worker's entry and the vehicle's response, then compare similar encounters to determine which observable conditions recur. A missing position must remain a gap in that episode's evidence, since a continuous identity does not itself establish where the object was. Our grounding and tracking results address different parts of this prerequisite. Converting these image observations into physical distances, speeds, or enforceable safety thresholds would require calibrated geometry, synchronized timing, and assessment against relevant safety knowledge.
+
+A next experiment should therefore evaluate both research utility and its effect on the larger task. We would reserve complete industrial recording sessions for testing and obtain independent labels of object positions, missing-observation intervals, and worker--vehicle shared-lane crossings.\newpage
+Claude and scripted investigators would receive identical cached evidence, allowed actions, and call budgets. The primary endpoint would be the proportion of tracking questions answered correctly with all required evidence; additional measures would capture reviewed-location coverage, invalid actions, and time or cost. Accepted observations would then be used to reconstruct crossing intervals and compared with the reviewers' annotations. This paired evaluation would measure whether agent-guided investigation improves the observations available for automatic safety-rule generation and whether that improvement translates into better identified interactions.
+
+\balance
+\section{Reproducibility}
+The accompanying \href{https://github.com/billybirdlab2/capstone-agent}{course repository} provides the controller, pinned \model\ configuration, archived observation summaries, evaluation cases, selected traces, human-audit summaries, and an offline demonstration. Its scripts recompute the retained comparisons, check the required-record decisions, and run software tests without new model calls. Recreating the original detector outputs and all historical geometric matches from video requires the restricted recordings and full coordinate records retained outside the public package.
+
+\section{Conclusion}
+Claude occasionally chose evidence that improved the available object locations and completed some tracking investigations, but deterministic policies provided stronger results on the known cases. The main lesson is architectural: a language model can help decide what to examine next, while reliable scientific use depends on checking the returned evidence and enforcing reproducible acceptance criteria. Establishing that division of labor on new recordings is a concrete step toward deriving safety rules from industrial video.
+
+\begin{thebibliography}{5}
+\bibitem{dino} S.~Liu \emph{et al.}, ``Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection,'' in \emph{Proc. Eur. Conf. Comput. Vis.}, 2024.
+\bibitem{sam} N.~Ravi \emph{et al.}, ``SAM 2: Segment anything in images and videos,'' in \emph{Proc. Int. Conf. Learning Representations}, 2025.
+\bibitem{react} S.~Yao \emph{et al.}, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. Int. Conf. Learning Representations}, 2023.
+\bibitem{agentbench} X.~Liu \emph{et al.}, ``AgentBench: Evaluating LLMs as agents,'' in \emph{Proc. Int. Conf. Learning Representations}, 2024.
+\bibitem{mast} M.~Cemri \emph{et al.}, ``Why do multi-agent LLM systems fail?'' \emph{arXiv:2503.13657}, 2025.
+\end{thebibliography}
+\clearpage\onecolumn
+\section*{Appendix. AI Use Declaration}
+\noindent\textbf{William Welch \hfill AM/ME/CE 295, Fall 2026}\par\medskip
+\noindent\textbf{Tools and their roles.} ChatGPT assisted with planning, software and analysis scripts, demo and review interfaces, documentation, presentation preparation, scientific and editorial checks, and the drafting and revision of this report. Claude, using the archived model identifier \model, was the agent evaluated for source selection and tracker-evidence investigation. Claude Code also assisted with software development.\par\medskip
+\noindent\textbf{Student direction and verification.} I defined the research objective of automatically generating safety rules from industrial video and directed the experiments toward the evidence required for that objective. I requested deterministic comparisons, reviewed the selected 20 traces on December 8, 2026, and distinguished five recorded failures, 12 traces without an established audited failure, and three inconclusive traces. Reported local software checks included all 34 original tests passing on the MacBook Air and 33 passing on the iMac with an optional JavaScript check skipped. I reviewed interpretations, requested corrections to the narrative and limitations, and am responsible for the final content.\par\medskip
+\noindent\textbf{Evidence and limitations.} The submitted release retains selected source records, deterministic verification, audit summaries, and a reproducible offline demonstration. Original private recordings and full provider conversations remain outside the public release. These retained materials support the findings about evidence investigation. Publication permission and final submission are the student's responsibility.
+\end{document}

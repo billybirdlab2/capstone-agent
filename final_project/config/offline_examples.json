@@ -1,0 +1,6 @@
+{
+  "pinned_model": "claude-opus-5-5",
+  "supported_diagnosis": {"trace": "R02/iterative", "supported": true, "missing_required_tools": []},
+  "unsupported_diagnosis": {"trace": "T0001", "supported": false, "missing_required_tools": ["inspect_removal"]},
+  "designed_control_baselines": {"legacy_continuity": 0, "fixed_native_export": 3, "fixed_native_alignment": 1, "adaptive_native_then_branch": 4}
+}

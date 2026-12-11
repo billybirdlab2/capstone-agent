@@ -1,0 +1,2 @@
+# Offline reviewer commands use only the Python 3.9+ standard library.
+# Optional browser checker parity tests use the Node.js executable if available.

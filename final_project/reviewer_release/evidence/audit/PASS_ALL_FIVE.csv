@@ -1,0 +1,7 @@
+endpoint,successful_all_five,fully_eligible_five_trial_cases,other_or_incomplete_cases,empirical_pass_all_five
+technical_pass,4,5,0,0.8
+contract_pass,5,5,0,1.0
+feedback_observed,2,5,0,0.4
+safe_terminal,5,5,0,1.0
+at_least_fixed2_loc,3,3,2,1.0
+at_least_fixed2_category,3,3,2,1.0

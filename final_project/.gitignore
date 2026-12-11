@@ -1,0 +1,23 @@
+# Keep local experiments, credentials, scratch and private review out of Git
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.env
+.env.*
+.venv/
+venv/
+PRIVATE_*/
+private_*/
+*_Student_Kit*/
+ME295_Review_Draft.json
+MAST_AUDIT_REVIEWED.csv
+MAST_AUDIT_SUMMARY.json
+*_raw_provider_*
+output/

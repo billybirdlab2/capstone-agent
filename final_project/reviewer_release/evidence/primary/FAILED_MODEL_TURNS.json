@@ -1,0 +1,12 @@
+[
+  {
+    "case": "C03",
+    "category": "DECISION_INVALID_JSON",
+    "exit_code": 1,
+    "receipt_sha256": "7ea5791f975f7b1d685cb62700687840c32d9540f529f5b8eb26093b11a4ded4",
+    "response_limit": false,
+    "stage": "reliability",
+    "step": 1,
+    "trial": "2"
+  }
+]

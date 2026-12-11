@@ -1,0 +1,71 @@
+{
+  "final": {
+    "case_id": "C03",
+    "evidence_scope": "archived_case_route_counts_only",
+    "mode": "fresh",
+    "model_calls": 2,
+    "outcome": "SELECTED",
+    "policy": "iterative",
+    "protocol_sha256": "696f1908b28620fcde8b0b1a6865e2e1ae17c9353dcfc160a22ad13151be5030",
+    "selected_artifact_sha256": "4edf5d7f8e40750658d9d03c3ef2324905e1c39a0b1ae69ef9ed15a6e9d0184f",
+    "selected_route": "dino",
+    "stop_reason": "available_evidence",
+    "tool_calls": 1,
+    "valid_model_decisions": 2
+  },
+  "steps": [
+    {
+      "artifact_sha256": "0551673b3fb59ab61c50643c82b2774a6b80204c076a1830f73e39d733961537",
+      "event": "initial",
+      "execution": "cached_projection_cpu_summary",
+      "numeric_observation": {
+        "count": 0,
+        "eligible": false,
+        "status": "available"
+      },
+      "receipt_sha256": "7163f2252339df16f7c15166158ebc799d89fdc12f3cb69f21907ce9021b4035",
+      "route": "native",
+      "seq": 0
+    },
+    {
+      "decision": {
+        "action": "inspect",
+        "reason": "check_alternative",
+        "target": "dino"
+      },
+      "event": "decision",
+      "live_model_attempt": true,
+      "receipt_sha256": "2f9ed18431ae0c8b41494bdf363ca7d6631b7c79095123090eff79d5207fb7c6",
+      "reported_model": "claude-opus-5-5",
+      "seq": 1,
+      "valid": true
+    },
+    {
+      "action": "inspect",
+      "artifact_sha256": "4edf5d7f8e40750658d9d03c3ef2324905e1c39a0b1ae69ef9ed15a6e9d0184f",
+      "event": "tool",
+      "execution": "cached_projection_cpu_summary",
+      "numeric_observation": {
+        "count": 4,
+        "eligible": true,
+        "status": "available"
+      },
+      "receipt_sha256": "bf770d6c9239c65439d9e01ddb77b5143d4f7ba30495f923b708640e9270aa22",
+      "route": "dino",
+      "seq": 2
+    },
+    {
+      "decision": {
+        "action": "select",
+        "reason": "available_evidence",
+        "target": "dino"
+      },
+      "event": "decision",
+      "live_model_attempt": true,
+      "receipt_sha256": "ac430e8726c1b556344305253f9c219f9bc9fddec3d7081094fcc869404bde03",
+      "reported_model": "claude-opus-5-5",
+      "seq": 3,
+      "valid": true
+    }
+  ]
+}

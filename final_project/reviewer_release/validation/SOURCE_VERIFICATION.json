@@ -1,0 +1,143 @@
+{
+  "source_inputs": {
+    "ME295_Lab4_Final_Report_and_Demo.zip": {
+      "sha256": "db9e1c22c4731a2f4ce621ccb1cb9a72aef574cb4a69fa0f09d6146f7bd14e98",
+      "bytes": 1137656,
+      "role": "Curated report/deck materials, results and sanitized excerpts"
+    },
+    "ME295_Lab4_Return_20261129T064945930895Z.zip": {
+      "sha256": "e57d7b5a84338cd88bb7432f1992456746e7109260324988498d5f89f7cd4c09",
+      "bytes": 97596,
+      "role": "Source course return and nested audit return"
+    },
+    "ME295_Overnight_Return_20261129T080416720358Z.zip": {
+      "sha256": "a1f8eb3f2e2fc2e35cad57e0921e3b2e7ad3535ec0d9b777cab85e9c9e855594",
+      "bytes": 39986,
+      "role": "Source architecture results, protocol and original verification receipt"
+    },
+    "ME295_Lab4_Course_Kit_v2_1.zip": {
+      "sha256": "94b2c7b5d060c014755e746b56eb801bd7f50b8820b10762fd867a5370bbfb53",
+      "bytes": 457564,
+      "role": "Archived tracking tool registry, case builder and scoring code"
+    },
+    "ME295_Lab4_Execution_Kit_v1_2.zip": {
+      "sha256": "15c272f29ae240ff464aabafd4b26f11995541df59e8d1958b795393a63f06cd",
+      "bytes": 287887,
+      "role": "Qualified v1.2 runner, Claude adapter and box scorer"
+    },
+    "ME295_Overnight_Ablation_Kit_v1_1.zip": {
+      "sha256": "eeb6b2e824cd56a5a5274c09605c76b288d17728cf1912900e23dd10034e908b",
+      "bytes": 103285,
+      "role": "Configuration A\u2013D policies, original numerical checker and synthetic fixture builder"
+    },
+    "N25_Repaired_Full_Run_v1_12.zip": {
+      "sha256": "7004af816b8a0bf3fd93f1151bf6b5b4c9e45928397fd316bed4e342b57df1f6",
+      "bytes": 4833453,
+      "role": "Historical v1.11 qualification, removal and restart receipts"
+    },
+    "N25_DIAGNOSTICS(5).zip": {
+      "sha256": "73f7e0bce9b7cc99f0fa0ddeb3f3fd295589162ac654846d35a103fd10a246f3",
+      "bytes": 57987752,
+      "role": "Historical v1.8 numerical tracking, frame identifiers and technical smoke receipts"
+    },
+    "Lab_Report_4_Template-20261129T175251Z-1-001.zip": {
+      "sha256": "a279bdfdbe3f32184f9cf10e18be824f4548094f991e840ebe3ccb0954e911cb",
+      "bytes": 49679,
+      "role": "Official template for component-level slide requirements"
+    },
+    "Lecture 16.pdf": {
+      "sha256": "cd4e7996604edecb8d01c3aab0e6d29b7b1caed7b3c8a50b1cc1bf6cd47d68b0",
+      "bytes": 2031495,
+      "role": "Reliability criteria, human audit and eight readiness items"
+    },
+    "Lab-Guideline.docx": {
+      "sha256": "e5264a645248c9119b9aee7fb1d21cc4ab76d5a87806086a8ee1e30b4d7555cb",
+      "bytes": 3716627,
+      "role": "Integrated Lab 4 workflow, repository and reporting requirements"
+    },
+    "Project-Guideline.docx": {
+      "sha256": "f678ccaca57d3ff3733fa923860642a938d302873abe2cda8eb6ad15e119b64c",
+      "bytes": 198511,
+      "role": "Final project expectations and separate paper/repository/presentation requirements"
+    },
+    "Pasted text(20261129-050310).txt": {
+      "sha256": "100d323b486b50171eccfda7647bc767db2fe7bbadb781d29d4ae6976f2154cb",
+      "bytes": 12797,
+      "role": "Captured course announcement with slide cutoff"
+    },
+    "Lab_Report_4_Welch_FINAL.pdf": {
+      "sha256": "d7a06a852c7f016deca17dc90154ba6b9017b30ff4fab674f38d3e6811b66a1c",
+      "bytes": 149403,
+      "role": "Final submitted report with Google Slides and Git revision links"
+    },
+    "ME295_Demo_Implementation_Spec_v1_0.md": {
+      "sha256": "a6ef349c831822b1f46768368695d3bfcb2fb5ac1645b751c9d90b0073b4a140",
+      "bytes": 54180,
+      "role": "Requested implementation and acceptance criteria"
+    }
+  },
+  "manifests": [
+    {
+      "source": "ME295_Lab4_Final_Report_and_Demo",
+      "matched_manifest_entries": 87
+    },
+    {
+      "source": "overnight_return",
+      "matched_manifest_entries": 18
+    },
+    {
+      "source": "ME295_Lab4_Course_Kit_v2_1",
+      "matched_manifest_entries": 85
+    },
+    {
+      "source": "ME295_Lab4_Execution_Kit_v1_2",
+      "matched_manifest_entries": 46
+    },
+    {
+      "source": "ME295_Overnight_Ablation_Kit_v1_1",
+      "matched_manifest_entries": 26
+    }
+  ],
+  "checked_original_return_and_template_hashes": 3,
+  "verified_upstream_code": {
+    "demo/vendor/build_controls.py": {
+      "repository_path": "lab4_agent/overnight_v1_1/build_controls.py",
+      "sha256": "6bc68b6f0c3ddea9e39a7fc4117cd6b1f3c4ab7c25d17d180c5818f71dff46c6"
+    },
+    "demo/vendor/diagnostic_runner.py": {
+      "repository_path": "lab4_agent/course_v2/extension/diagnostic_runner.py",
+      "sha256": "dceb808e874bb0454bc024a9a6c5309398c001ea89e62d139fd2027829024194"
+    },
+    "demo/vendor/engine/claude_adapter.py": {
+      "repository_path": "lab4_agent/engine/claude_adapter.py",
+      "sha256": "1a297b7557bf075d2ba5b48b461a970123c8a69e7729d202d8aceb9be41f0dd0"
+    },
+    "demo/vendor/engine/runner.py": {
+      "repository_path": "lab4_agent/engine/runner.py",
+      "sha256": "8e95c06ea29a786b562107657d2eff72be89f9c19d2056dd4c839d9a0eda9360"
+    },
+    "demo/vendor/geometry/score.py": {
+      "repository_path": "lab4_agent/geometry/score.py",
+      "sha256": "7ff796507f501563339f7dca5c085dc97514051f38b4ef0655715faa09350ea8"
+    },
+    "demo/vendor/policy.py": {
+      "repository_path": "lab4_agent/overnight_v1_1/policy.py",
+      "sha256": "ed42cdaaa4c1d50e95533893f466d8ca026232fef1dc3e4d5b8cab2985ab8ab2"
+    },
+    "demo/vendor/protocol.py": {
+      "repository_path": "lab4_agent/course_v2/extension/protocol.py",
+      "sha256": "45ec06127539e4fe046505ddf3c9211a0dfd5fd48b0b62b1547bb89022f50b9b"
+    },
+    "demo/vendor/rich_common.py": {
+      "repository_path": "lab4_agent/course_v2/extension/rich_common.py",
+      "sha256": "591d65bfc7fec0f9745f02dc54d83c2e3b70986e20671de883ca8e7e8fa875d5"
+    }
+  },
+  "authenticated_tracking_artifacts": {
+    "R01": "43a46028b63e01025dd7bf857d6458174a5d1298034783f39f9e4eef2a60cbdf",
+    "R02": "53f75cc8d530caae26f29a61d0e755543c2cd4b5a029967688893a10e76f9cf5",
+    "R03": "267ada67a47a970b5f4805e9d5fedb37eac53550f845d14ecdc8d517df5794ac",
+    "R04": "231ef8e35887fdc02380f8babea3eb94fee0f3113564503170760e56e3a38a50",
+    "R05": "a9a278aabebbe0f2d953cae1d4b884e383c328b70569371dcd837753f4a9cb00"
+  }
+}

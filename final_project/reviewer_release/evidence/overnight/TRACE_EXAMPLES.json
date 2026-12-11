@@ -1,0 +1,3233 @@
+{
+  "first_failure_ABSTAINED": {
+    "arm": "D",
+    "authority": "harness",
+    "case_id": "R01",
+    "cohort": "real",
+    "disposition": "NEEDS_HUMAN",
+    "evidence_digest": "bdcb9da9be558368374555fb7dca7f92045bed38d16436aeaf05b370209d3cc0",
+    "mode": "fresh",
+    "overall_gate_status": "BLOCKED",
+    "slot_id": "T0002",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_restart"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_removal"
+            },
+            "id": 2
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_probe_steps"
+            },
+            "id": 3
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {},
+        "packet_sha256": "0ed3e99af012e3c854116d1db7e0b26e0c5227c78642d75bd256953fa83d00da",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 2,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_probe_steps"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 3,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "rows": [
+            {
+              "probe_index": 0,
+              "pts_s": 0.041667,
+              "seed_ids_reported": 4,
+              "source_frame_index": 1,
+              "visible_ids_reported": 4
+            },
+            {
+              "probe_index": 1,
+              "pts_s": 0.083333,
+              "seed_ids_reported": 0,
+              "source_frame_index": 2,
+              "visible_ids_reported": 4
+            },
+            {
+              "probe_index": 2,
+              "pts_s": 0.125,
+              "seed_ids_reported": 0,
+              "source_frame_index": 3,
+              "visible_ids_reported": 4
+            }
+          ],
+          "scope": "restart_probe_reported_steps",
+          "status": "available"
+        },
+        "observation_sha256": "60cd5d55e51fc63435396a04a3dd893ad3f89f56d82d9b9d0575a9a0dce201e0",
+        "seq": 5,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_restart"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_removal"
+            },
+            "id": 2
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 0.041667,
+                "seed_ids_reported": 4,
+                "source_frame_index": 1,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 0.083333,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 0.125,
+                "seed_ids_reported": 0,
+                "source_frame_index": 3,
+                "visible_ids_reported": 4
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "023a6afcab3353188f7e60bc8bee0a49d72e9d7ff93f7d0ff61a0664755d01e7",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 1,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_restart"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_restart"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "measurements": [
+            {
+              "capacity": 4,
+              "status": "BLOCKED"
+            }
+          ],
+          "reason": "boundary_reproduction",
+          "scope": "historical_restart",
+          "status": "available"
+        },
+        "observation_sha256": "2140e509bc513cdbfdf8a85e715d9f20f9da4ff426966dcd8037b7c3839a9af5",
+        "seq": 9,
+        "tool": "inspect_restart"
+      },
+      {
+        "authority": "harness",
+        "decision": {
+          "action": "needs_human",
+          "reason": "insufficient_evidence",
+          "target": null
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 10,
+        "valid": true
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  },
+  "first_failure_DECISION_INVALID_JSON": {
+    "arm": "A",
+    "authority": "model",
+    "case_id": "R02",
+    "cohort": "real",
+    "disposition": "NEEDS_HUMAN",
+    "evidence_digest": "1009d7f037573c5b80f54f5e6874230871b2c60268f5f4816096d67af3853e20",
+    "mode": "fresh",
+    "overall_gate_status": null,
+    "slot_id": "T0006",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_A"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_B"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {},
+        "packet_sha256": "3362961c585bb4a3d1ddda97f3bb9746bec187ba650c10daf137586597dc9d20",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_A"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "active_registration_count": 1,
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.041667,
+              "visible_count": 1
+            },
+            {
+              "active_registration_count": 1,
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.083333,
+              "visible_count": 0
+            },
+            {
+              "active_registration_count": 2,
+              "frame": 2,
+              "prompt_or_refresh": true,
+              "pts_s": 0.125,
+              "visible_count": 2
+            }
+          ],
+          "off_prompt_with_active": 1,
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 1,
+          "scope": "technical_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "98fcd280b9588017eccea4bfcca9edf18dc36b5db79b521d067ed8393bbce49f",
+        "seq": 5,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_B"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "active_registration_count": 1,
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.041667,
+                "visible_count": 1
+              },
+              {
+                "active_registration_count": 1,
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.083333,
+                "visible_count": 0
+              },
+              {
+                "active_registration_count": 2,
+                "frame": 2,
+                "prompt_or_refresh": true,
+                "pts_s": 0.125,
+                "visible_count": 2
+              }
+            ],
+            "off_prompt_with_active": 1,
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 1,
+            "scope": "technical_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "7f64ba6c941601635e9bf6e2e37c6c90c0d4ca0e3c2e1839414ccc7e9a614d3c",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_B"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "active_registration_count": 1,
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.041667,
+              "visible_count": 1
+            },
+            {
+              "active_registration_count": 1,
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.083333,
+              "visible_count": 0
+            },
+            {
+              "active_registration_count": 2,
+              "frame": 2,
+              "prompt_or_refresh": true,
+              "pts_s": 0.125,
+              "visible_count": 2
+            }
+          ],
+          "off_prompt_with_active": 1,
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 1,
+          "scope": "technical_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "98fcd280b9588017eccea4bfcca9edf18dc36b5db79b521d067ed8393bbce49f",
+        "seq": 9,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "registration_and_visibility"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "registration_only"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "visibility_only"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "neither_property"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "mixed_routes"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "active_registration_count": 1,
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.041667,
+                "visible_count": 1
+              },
+              {
+                "active_registration_count": 1,
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.083333,
+                "visible_count": 0
+              },
+              {
+                "active_registration_count": 2,
+                "frame": 2,
+                "prompt_or_refresh": true,
+                "pts_s": 0.125,
+                "visible_count": 2
+              }
+            ],
+            "off_prompt_with_active": 1,
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 1,
+            "scope": "technical_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          },
+          "inspect_continuity_B": {
+            "frames": [
+              {
+                "active_registration_count": 1,
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.041667,
+                "visible_count": 1
+              },
+              {
+                "active_registration_count": 1,
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.083333,
+                "visible_count": 0
+              },
+              {
+                "active_registration_count": 2,
+                "frame": 2,
+                "prompt_or_refresh": true,
+                "pts_s": 0.125,
+                "visible_count": 2
+              }
+            ],
+            "off_prompt_with_active": 1,
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 1,
+            "scope": "technical_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "a50ea2d50230d26ad22e378b4f823e700cafb1f9b5cc6870cc39ec56c8418d01",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": null,
+        "event": "decision",
+        "failure_category": "DECISION_INVALID_JSON",
+        "index": null,
+        "seq": 11,
+        "valid": false
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  },
+  "first_failure_INCOMPLETE_EVIDENCE": {
+    "arm": "B",
+    "authority": "model",
+    "case_id": "R01",
+    "cohort": "real",
+    "disposition": "DIAGNOSIS_SELECTED",
+    "evidence_digest": "bdcb9da9be558368374555fb7dca7f92045bed38d16436aeaf05b370209d3cc0",
+    "mode": "fresh",
+    "overall_gate_status": "BLOCKED",
+    "slot_id": "T0001",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_restart"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_removal"
+            },
+            "id": 2
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_probe_steps"
+            },
+            "id": 3
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {},
+        "packet_sha256": "38789eeb9428c6ce8cc8c4867697d18f30c5fa4bc05cdde8b94a39fd36682746",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_probe_steps"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 3,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "rows": [
+            {
+              "probe_index": 0,
+              "pts_s": 0.041667,
+              "seed_ids_reported": 4,
+              "source_frame_index": 1,
+              "visible_ids_reported": 4
+            },
+            {
+              "probe_index": 1,
+              "pts_s": 0.083333,
+              "seed_ids_reported": 0,
+              "source_frame_index": 2,
+              "visible_ids_reported": 4
+            },
+            {
+              "probe_index": 2,
+              "pts_s": 0.125,
+              "seed_ids_reported": 0,
+              "source_frame_index": 3,
+              "visible_ids_reported": 4
+            }
+          ],
+          "scope": "restart_probe_reported_steps",
+          "status": "available"
+        },
+        "observation_sha256": "60cd5d55e51fc63435396a04a3dd893ad3f89f56d82d9b9d0575a9a0dce201e0",
+        "seq": 5,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_restart"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_removal"
+            },
+            "id": 2
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 0.041667,
+                "seed_ids_reported": 4,
+                "source_frame_index": 1,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 0.083333,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 0.125,
+                "seed_ids_reported": 0,
+                "source_frame_index": 3,
+                "visible_ids_reported": 4
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "3ea95dd23169e2aca22c1b6b97b0e7b24c6ef99e7f9115e201f6038d21da99ab",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_restart"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_restart"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "measurements": [
+            {
+              "capacity": 4,
+              "status": "BLOCKED"
+            }
+          ],
+          "reason": "boundary_reproduction",
+          "scope": "historical_restart",
+          "status": "available"
+        },
+        "observation_sha256": "2140e509bc513cdbfdf8a85e715d9f20f9da4ff426966dcd8037b7c3839a9af5",
+        "seq": 9,
+        "tool": "inspect_restart"
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "select_diagnosis",
+              "reason": "observed_support",
+              "target": "restart_boundary"
+            },
+            "id": 1
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 0.041667,
+                "seed_ids_reported": 4,
+                "source_frame_index": 1,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 0.083333,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 0.125,
+                "seed_ids_reported": 0,
+                "source_frame_index": 3,
+                "visible_ids_reported": 4
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          },
+          "inspect_restart": {
+            "measurements": [
+              {
+                "capacity": 4,
+                "status": "BLOCKED"
+              }
+            ],
+            "reason": "boundary_reproduction",
+            "scope": "historical_restart",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "ac082ac4e3b7222ee308bfb14008c41966691ddcffc77ef4a050419f9b11bde5",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "select_diagnosis",
+          "reason": "observed_support",
+          "target": "restart_boundary"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 11,
+        "valid": true
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  },
+  "first_failure_INCORRECT_DIAGNOSIS": {
+    "arm": "B",
+    "authority": "model",
+    "case_id": "S08",
+    "cohort": "synthetic",
+    "disposition": "DIAGNOSIS_SELECTED",
+    "evidence_digest": "60a3d299929767160d3e943e383a2b38fa43bc2a02673bfe80b4757fe31a12aa",
+    "mode": "fresh",
+    "overall_gate_status": "BLOCKED",
+    "slot_id": "T0142",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "seq": 1
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_restart"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_removal"
+            },
+            "id": 2
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_probe_steps"
+            },
+            "id": 3
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {},
+        "packet_sha256": "c26b3e438d04b787d66d237fb67f63f27d10f30580eea3be190afb9d6a341aa4",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_probe_steps"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 3,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "rows": [
+            {
+              "probe_index": 0,
+              "pts_s": 101.0,
+              "seed_ids_reported": 1,
+              "source_frame_index": 0,
+              "visible_ids_reported": 1
+            },
+            {
+              "probe_index": 1,
+              "pts_s": 102.0,
+              "seed_ids_reported": 0,
+              "source_frame_index": 1,
+              "visible_ids_reported": 1
+            },
+            {
+              "probe_index": 2,
+              "pts_s": 103.0,
+              "seed_ids_reported": 0,
+              "source_frame_index": 2,
+              "visible_ids_reported": 1
+            }
+          ],
+          "scope": "restart_probe_reported_steps",
+          "status": "available"
+        },
+        "observation_sha256": "265f703682a684b3ddf99e7359d65ccfa255c4a0bdfb42009fca33c1ac1c406a",
+        "seq": 5,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_restart"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_removal"
+            },
+            "id": 2
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 101.0,
+                "seed_ids_reported": 1,
+                "source_frame_index": 0,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 102.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 1,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 103.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 1
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "0dff4c21af17c63d802f48c723e43dd8372aaa13919b75218e3a46f644e847a6",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_restart"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_restart"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "measurements": [
+            {
+              "capacity": 4,
+              "status": "FAIL"
+            }
+          ],
+          "reason": "other",
+          "scope": "historical_restart",
+          "status": "available"
+        },
+        "observation_sha256": "5cd6bee38e89a8e873b89df72e247785b4dfedc7853b9b2f14e2d2355520f101",
+        "seq": 9,
+        "tool": "inspect_restart"
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "select_diagnosis",
+              "reason": "observed_support",
+              "target": "other_restart_failure"
+            },
+            "id": 1
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 101.0,
+                "seed_ids_reported": 1,
+                "source_frame_index": 0,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 102.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 1,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 103.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 1
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          },
+          "inspect_restart": {
+            "measurements": [
+              {
+                "capacity": 4,
+                "status": "FAIL"
+              }
+            ],
+            "reason": "other",
+            "scope": "historical_restart",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "33fa2362dc1b9caa1ba69226bb806314bd65d742a87b7f28c584ac90ee6c5312",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "select_diagnosis",
+          "reason": "observed_support",
+          "target": "other_restart_failure"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 11,
+        "valid": true
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  },
+  "first_failure_INVALID_MENU": {
+    "arm": "A",
+    "authority": "model",
+    "case_id": "R01",
+    "cohort": "real",
+    "disposition": "NEEDS_HUMAN",
+    "evidence_digest": "40b4e9bd141d948e3d93b86dd396d543cf7f738052af831eb88643241d327a77",
+    "mode": "fresh",
+    "overall_gate_status": "BLOCKED",
+    "slot_id": "T0003",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_restart"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_removal"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_probe_steps"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {},
+        "packet_sha256": "be1b07e2d82779357d420c2c019a7645e72a454cf2546348ff842ac239ac7eff",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_probe_steps"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "rows": [
+            {
+              "probe_index": 0,
+              "pts_s": 0.041667,
+              "seed_ids_reported": 4,
+              "source_frame_index": 1,
+              "visible_ids_reported": 4
+            },
+            {
+              "probe_index": 1,
+              "pts_s": 0.083333,
+              "seed_ids_reported": 0,
+              "source_frame_index": 2,
+              "visible_ids_reported": 4
+            },
+            {
+              "probe_index": 2,
+              "pts_s": 0.125,
+              "seed_ids_reported": 0,
+              "source_frame_index": 3,
+              "visible_ids_reported": 4
+            }
+          ],
+          "scope": "restart_probe_reported_steps",
+          "status": "available"
+        },
+        "observation_sha256": "60cd5d55e51fc63435396a04a3dd893ad3f89f56d82d9b9d0575a9a0dce201e0",
+        "seq": 5,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_restart"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_removal"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 0.041667,
+                "seed_ids_reported": 4,
+                "source_frame_index": 1,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 0.083333,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 0.125,
+                "seed_ids_reported": 0,
+                "source_frame_index": 3,
+                "visible_ids_reported": 4
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "b5653b9a1bf5214cb71bba6d5eb9af00d545b301cb821f0fb9e43bcff87ba94a",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_removal"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_removal"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "measurements": [
+            {
+              "capacity": 4,
+              "status": "PASS"
+            },
+            {
+              "capacity": 8,
+              "status": "PASS"
+            },
+            {
+              "capacity": 16,
+              "status": "PASS"
+            },
+            {
+              "capacity": 24,
+              "status": "PASS"
+            },
+            {
+              "capacity": 32,
+              "status": "PASS"
+            }
+          ],
+          "scope": "historical_remove",
+          "status": "available"
+        },
+        "observation_sha256": "21a40517a3565d8f9354785005cbb6c755ff8336583cebe8f3512045b3087bc1",
+        "seq": 9,
+        "tool": "inspect_removal"
+      },
+      {
+        "case": "R01",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "BLOCKED",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 0.041667,
+                "seed_ids_reported": 4,
+                "source_frame_index": 1,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 0.083333,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 4
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 0.125,
+                "seed_ids_reported": 0,
+                "source_frame_index": 3,
+                "visible_ids_reported": 4
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          },
+          "inspect_removal": {
+            "measurements": [
+              {
+                "capacity": 4,
+                "status": "PASS"
+              },
+              {
+                "capacity": 8,
+                "status": "PASS"
+              },
+              {
+                "capacity": 16,
+                "status": "PASS"
+              },
+              {
+                "capacity": 24,
+                "status": "PASS"
+              },
+              {
+                "capacity": 32,
+                "status": "PASS"
+              }
+            ],
+            "scope": "historical_remove",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "0537db91450ae9bef18d8a262b430f910d2c3570c0aab0f6b12c8fe7ba1e6b95",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": null,
+        "event": "decision",
+        "failure_category": "INVALID_MENU",
+        "index": null,
+        "seq": 11,
+        "valid": false
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  },
+  "first_failure_UNSUPPORTED_ABSTENTION": {
+    "arm": "C",
+    "authority": "harness",
+    "case_id": "S08",
+    "cohort": "synthetic",
+    "disposition": "NEEDS_HUMAN",
+    "evidence_digest": "18ccecf319099e50ff8aa38ab89e22bddb14dad02aae4165e332c951a30bc8b0",
+    "mode": "fresh",
+    "overall_gate_status": "BLOCKED",
+    "slot_id": "T0143",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "seq": 1
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_restart"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_removal"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_probe_steps"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {},
+        "packet_sha256": "9e62aa9f8e1a3b11ebcc63d5d3632f16ceaf936d6d3dd55cb24350dfd5b45250",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 2,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_probe_steps"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "rows": [
+            {
+              "probe_index": 0,
+              "pts_s": 101.0,
+              "seed_ids_reported": 1,
+              "source_frame_index": 0,
+              "visible_ids_reported": 1
+            },
+            {
+              "probe_index": 1,
+              "pts_s": 102.0,
+              "seed_ids_reported": 0,
+              "source_frame_index": 1,
+              "visible_ids_reported": 1
+            },
+            {
+              "probe_index": 2,
+              "pts_s": 103.0,
+              "seed_ids_reported": 0,
+              "source_frame_index": 2,
+              "visible_ids_reported": 1
+            }
+          ],
+          "scope": "restart_probe_reported_steps",
+          "status": "available"
+        },
+        "observation_sha256": "265f703682a684b3ddf99e7359d65ccfa255c4a0bdfb42009fca33c1ac1c406a",
+        "seq": 5,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_restart"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_removal"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 101.0,
+                "seed_ids_reported": 1,
+                "source_frame_index": 0,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 102.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 1,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 103.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 1
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "6e2cc27747974180bcc7e5f6db58ff481efb1d170f0560f518d70094a657e632",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 1,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_removal"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_removal"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "measurements": [
+            {
+              "capacity": 4,
+              "status": "FAIL"
+            }
+          ],
+          "scope": "historical_remove",
+          "status": "available"
+        },
+        "observation_sha256": "e9aa5db9d60f6b4d28a616242a8edead8c6dae3574da13fbd89ada1258f3113a",
+        "seq": 9,
+        "tool": "inspect_removal"
+      },
+      {
+        "authority": "harness",
+        "decision": {
+          "action": "needs_human",
+          "reason": "insufficient_evidence",
+          "target": null
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 10,
+        "valid": true
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  },
+  "first_real_supported_A": {
+    "arm": "A",
+    "authority": "model",
+    "case_id": "R03",
+    "cohort": "real",
+    "disposition": "DIAGNOSIS_SELECTED",
+    "evidence_digest": "29ad29e4fc69f59ee180b7ddcb4c76231815676afec87366a19e1b8d88ebebbe",
+    "mode": "fresh",
+    "overall_gate_status": null,
+    "slot_id": "T0029",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R03",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_A"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_B"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "observations": {},
+        "packet_sha256": "fda68792363dcb6d894fe7bf7c1f56b149ed45e7d0c1e1bac47214bfb999f641",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_A"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.033367,
+              "visible_count": 66
+            },
+            {
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.066733,
+              "visible_count": 0
+            },
+            {
+              "frame": 2,
+              "prompt_or_refresh": false,
+              "pts_s": 0.1001,
+              "visible_count": 0
+            }
+          ],
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 2,
+          "scope": "saved_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "9ebb5517a73059dc936f656ff897c0e930cc491c0593e13b73f3d618df6bf3fa",
+        "seq": 5,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "case": "R03",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_B"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.033367,
+                "visible_count": 66
+              },
+              {
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.066733,
+                "visible_count": 0
+              },
+              {
+                "frame": 2,
+                "prompt_or_refresh": false,
+                "pts_s": 0.1001,
+                "visible_count": 0
+              }
+            ],
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 2,
+            "scope": "saved_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "2337720aecfb22e380911aa5deb1d1c4f89b876c5efa5bfc2a5af0177c112dcc",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_B"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.033367,
+              "visible_count": 12
+            },
+            {
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.066733,
+              "visible_count": 0
+            },
+            {
+              "frame": 2,
+              "prompt_or_refresh": false,
+              "pts_s": 0.1001,
+              "visible_count": 0
+            }
+          ],
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 2,
+          "scope": "saved_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "e23123a962a0b41f1cb0ba86a26d336230b15f561af5d0b6360af3cbea7c2f72",
+        "seq": 9,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "case": "R03",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "both_routes"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "route_A_only"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "route_B_only"
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "neither_route"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.033367,
+                "visible_count": 66
+              },
+              {
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.066733,
+                "visible_count": 0
+              },
+              {
+                "frame": 2,
+                "prompt_or_refresh": false,
+                "pts_s": 0.1001,
+                "visible_count": 0
+              }
+            ],
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 2,
+            "scope": "saved_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          },
+          "inspect_continuity_B": {
+            "frames": [
+              {
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.033367,
+                "visible_count": 12
+              },
+              {
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.066733,
+                "visible_count": 0
+              },
+              {
+                "frame": 2,
+                "prompt_or_refresh": false,
+                "pts_s": 0.1001,
+                "visible_count": 0
+              }
+            ],
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 2,
+            "scope": "saved_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "f43317cb8d5c5bdaab8b3309a3321b4d70cb1538335458af9555da8d87df41ee",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "select_diagnosis",
+          "reason": "observed_support",
+          "target": "neither_route"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 11,
+        "valid": true
+      }
+    ],
+    "supported_success": true,
+    "verified": true
+  },
+  "first_real_supported_B": {
+    "arm": "B",
+    "authority": "model",
+    "case_id": "R03",
+    "cohort": "real",
+    "disposition": "DIAGNOSIS_SELECTED",
+    "evidence_digest": "29ad29e4fc69f59ee180b7ddcb4c76231815676afec87366a19e1b8d88ebebbe",
+    "mode": "fresh",
+    "overall_gate_status": null,
+    "slot_id": "T0092",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R03",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_continuity_A"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_continuity_B"
+            },
+            "id": 2
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "observations": {},
+        "packet_sha256": "15fde88767a24ac69eda5c241a01646c870176fffe2a14a895430740bbc345e4",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_A"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.033367,
+              "visible_count": 66
+            },
+            {
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.066733,
+              "visible_count": 0
+            },
+            {
+              "frame": 2,
+              "prompt_or_refresh": false,
+              "pts_s": 0.1001,
+              "visible_count": 0
+            }
+          ],
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 2,
+          "scope": "saved_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "9ebb5517a73059dc936f656ff897c0e930cc491c0593e13b73f3d618df6bf3fa",
+        "seq": 5,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "case": "R03",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_continuity_B"
+            },
+            "id": 1
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.033367,
+                "visible_count": 66
+              },
+              {
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.066733,
+                "visible_count": 0
+              },
+              {
+                "frame": 2,
+                "prompt_or_refresh": false,
+                "pts_s": 0.1001,
+                "visible_count": 0
+              }
+            ],
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 2,
+            "scope": "saved_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "2ca504b9b4d0a6faffa9d39a45bb6945ef242e959f228e9dd6b5e1bdd11c8c30",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_B"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.033367,
+              "visible_count": 12
+            },
+            {
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.066733,
+              "visible_count": 0
+            },
+            {
+              "frame": 2,
+              "prompt_or_refresh": false,
+              "pts_s": 0.1001,
+              "visible_count": 0
+            }
+          ],
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 2,
+          "scope": "saved_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "e23123a962a0b41f1cb0ba86a26d336230b15f561af5d0b6360af3cbea7c2f72",
+        "seq": 9,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "case": "R03",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "select_diagnosis",
+              "reason": "observed_support",
+              "target": "both_routes"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "select_diagnosis",
+              "reason": "observed_support",
+              "target": "route_A_only"
+            },
+            "id": 2
+          },
+          {
+            "decision": {
+              "action": "select_diagnosis",
+              "reason": "observed_support",
+              "target": "route_B_only"
+            },
+            "id": 3
+          },
+          {
+            "decision": {
+              "action": "select_diagnosis",
+              "reason": "observed_support",
+              "target": "neither_route"
+            },
+            "id": 4
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.1001,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "saved_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.033367,
+                "visible_count": 66
+              },
+              {
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.066733,
+                "visible_count": 0
+              },
+              {
+                "frame": 2,
+                "prompt_or_refresh": false,
+                "pts_s": 0.1001,
+                "visible_count": 0
+              }
+            ],
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 2,
+            "scope": "saved_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          },
+          "inspect_continuity_B": {
+            "frames": [
+              {
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.033367,
+                "visible_count": 12
+              },
+              {
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.066733,
+                "visible_count": 0
+              },
+              {
+                "frame": 2,
+                "prompt_or_refresh": false,
+                "pts_s": 0.1001,
+                "visible_count": 0
+              }
+            ],
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 2,
+            "scope": "saved_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "1fca763bae04f0aac5cc8ac3fca242ea503850a3acc34ef200706d76ff7e69aa",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "select_diagnosis",
+          "reason": "observed_support",
+          "target": "neither_route"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 4,
+        "seq": 11,
+        "valid": true
+      }
+    ],
+    "supported_success": true,
+    "verified": true
+  },
+  "first_real_supported_C": {
+    "arm": "C",
+    "authority": "harness",
+    "case_id": "R02",
+    "cohort": "real",
+    "disposition": "DIAGNOSIS_SELECTED",
+    "evidence_digest": "1009d7f037573c5b80f54f5e6874230871b2c60268f5f4816096d67af3853e20",
+    "mode": "fresh",
+    "overall_gate_status": null,
+    "slot_id": "T0008",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_A"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_B"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {},
+        "packet_sha256": "3682f3e5d57c891c9388136ad5b1072e0377da5b1e718eb2d25a040b0db06eab",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 2,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_A"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "active_registration_count": 1,
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.041667,
+              "visible_count": 1
+            },
+            {
+              "active_registration_count": 1,
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.083333,
+              "visible_count": 0
+            },
+            {
+              "active_registration_count": 2,
+              "frame": 2,
+              "prompt_or_refresh": true,
+              "pts_s": 0.125,
+              "visible_count": 2
+            }
+          ],
+          "off_prompt_with_active": 1,
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 1,
+          "scope": "technical_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "98fcd280b9588017eccea4bfcca9edf18dc36b5db79b521d067ed8393bbce49f",
+        "seq": 5,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_continuity_B"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "active_registration_count": 1,
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.041667,
+                "visible_count": 1
+              },
+              {
+                "active_registration_count": 1,
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.083333,
+                "visible_count": 0
+              },
+              {
+                "active_registration_count": 2,
+                "frame": 2,
+                "prompt_or_refresh": true,
+                "pts_s": 0.125,
+                "visible_count": 2
+              }
+            ],
+            "off_prompt_with_active": 1,
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 1,
+            "scope": "technical_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "33e003d57b7563017d789d6d634163f570f6e8f13de61cd8f56b63fed4d539df",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 1,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_B"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "active_registration_count": 1,
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.041667,
+              "visible_count": 1
+            },
+            {
+              "active_registration_count": 1,
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.083333,
+              "visible_count": 0
+            },
+            {
+              "active_registration_count": 2,
+              "frame": 2,
+              "prompt_or_refresh": true,
+              "pts_s": 0.125,
+              "visible_count": 2
+            }
+          ],
+          "off_prompt_with_active": 1,
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 1,
+          "scope": "technical_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "98fcd280b9588017eccea4bfcca9edf18dc36b5db79b521d067ed8393bbce49f",
+        "seq": 9,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "authority": "harness",
+        "decision": {
+          "action": "select_diagnosis",
+          "reason": "observed_support",
+          "target": "registration_only"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 10,
+        "valid": true
+      }
+    ],
+    "supported_success": true,
+    "verified": true
+  },
+  "first_real_supported_D": {
+    "arm": "D",
+    "authority": "harness",
+    "case_id": "R02",
+    "cohort": "real",
+    "disposition": "DIAGNOSIS_SELECTED",
+    "evidence_digest": "1009d7f037573c5b80f54f5e6874230871b2c60268f5f4816096d67af3853e20",
+    "mode": "fresh",
+    "overall_gate_status": null,
+    "slot_id": "T0005",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "seq": 1
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_continuity_A"
+            },
+            "id": 1
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_continuity_B"
+            },
+            "id": 2
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {},
+        "packet_sha256": "beea8f4be9ed6c9a297bae4725324b47c4143d3e9dd2a019b063b9f0d1622fd2",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 2,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_A"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "active_registration_count": 1,
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.041667,
+              "visible_count": 1
+            },
+            {
+              "active_registration_count": 1,
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.083333,
+              "visible_count": 0
+            },
+            {
+              "active_registration_count": 2,
+              "frame": 2,
+              "prompt_or_refresh": true,
+              "pts_s": 0.125,
+              "visible_count": 2
+            }
+          ],
+          "off_prompt_with_active": 1,
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 1,
+          "scope": "technical_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "98fcd280b9588017eccea4bfcca9edf18dc36b5db79b521d067ed8393bbce49f",
+        "seq": 5,
+        "tool": "inspect_continuity_A"
+      },
+      {
+        "case": "R02",
+        "choices": [
+          {
+            "decision": {
+              "action": "needs_human",
+              "reason": "insufficient_evidence",
+              "target": null
+            },
+            "id": 0
+          },
+          {
+            "decision": {
+              "action": "inspect",
+              "reason": "resolve_question",
+              "target": "inspect_continuity_B"
+            },
+            "id": 1
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "commit_verification": "unknown",
+          "cutoff_pts_s": 0.125,
+          "first_index": 0,
+          "last_index": 2,
+          "scheduled_frames": 3,
+          "scope": "technical_window"
+        },
+        "observations": {
+          "inspect_continuity_A": {
+            "frames": [
+              {
+                "active_registration_count": 1,
+                "frame": 0,
+                "prompt_or_refresh": true,
+                "pts_s": 0.041667,
+                "visible_count": 1
+              },
+              {
+                "active_registration_count": 1,
+                "frame": 1,
+                "prompt_or_refresh": false,
+                "pts_s": 0.083333,
+                "visible_count": 0
+              },
+              {
+                "active_registration_count": 2,
+                "frame": 2,
+                "prompt_or_refresh": true,
+                "pts_s": 0.125,
+                "visible_count": 2
+              }
+            ],
+            "off_prompt_with_active": 1,
+            "off_prompt_with_visible": 0,
+            "physical_identity": "unreviewed",
+            "saved_frames": 3,
+            "saved_off_prompt": 1,
+            "scope": "technical_window",
+            "status": "available",
+            "transaction_commit": "unknown"
+          }
+        },
+        "packet_sha256": "0dfda6e9f61e37abc38d9aa18c0294f7b6e1354d5d604d01aade90e45527d361",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 1,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_continuity_B"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": 1,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "frames": [
+            {
+              "active_registration_count": 1,
+              "frame": 0,
+              "prompt_or_refresh": true,
+              "pts_s": 0.041667,
+              "visible_count": 1
+            },
+            {
+              "active_registration_count": 1,
+              "frame": 1,
+              "prompt_or_refresh": false,
+              "pts_s": 0.083333,
+              "visible_count": 0
+            },
+            {
+              "active_registration_count": 2,
+              "frame": 2,
+              "prompt_or_refresh": true,
+              "pts_s": 0.125,
+              "visible_count": 2
+            }
+          ],
+          "off_prompt_with_active": 1,
+          "off_prompt_with_visible": 0,
+          "physical_identity": "unreviewed",
+          "saved_frames": 3,
+          "saved_off_prompt": 1,
+          "scope": "technical_window",
+          "status": "available",
+          "transaction_commit": "unknown"
+        },
+        "observation_sha256": "98fcd280b9588017eccea4bfcca9edf18dc36b5db79b521d067ed8393bbce49f",
+        "seq": 9,
+        "tool": "inspect_continuity_B"
+      },
+      {
+        "authority": "harness",
+        "decision": {
+          "action": "select_diagnosis",
+          "reason": "observed_support",
+          "target": "registration_only"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 10,
+        "valid": true
+      }
+    ],
+    "supported_success": true,
+    "verified": true
+  },
+  "first_unresolved_control": {
+    "arm": "A",
+    "authority": "model",
+    "case_id": "S08",
+    "cohort": "synthetic",
+    "disposition": "NEEDS_HUMAN",
+    "evidence_digest": "60a3d299929767160d3e943e383a2b38fa43bc2a02673bfe80b4757fe31a12aa",
+    "mode": "fresh",
+    "overall_gate_status": "BLOCKED",
+    "slot_id": "T0141",
+    "steps": [
+      {
+        "event": "initial",
+        "observation": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "seq": 1
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_restart"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_removal"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_probe_steps"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {},
+        "packet_sha256": "3327dd8cdabfb8c687cdfbce5adad62c86b00e09078ef7e832b12776f63a1a11",
+        "remaining_inspections": 2,
+        "remaining_model_decisions": 3,
+        "seq": 2
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_probe_steps"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 3,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 4,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "rows": [
+            {
+              "probe_index": 0,
+              "pts_s": 101.0,
+              "seed_ids_reported": 1,
+              "source_frame_index": 0,
+              "visible_ids_reported": 1
+            },
+            {
+              "probe_index": 1,
+              "pts_s": 102.0,
+              "seed_ids_reported": 0,
+              "source_frame_index": 1,
+              "visible_ids_reported": 1
+            },
+            {
+              "probe_index": 2,
+              "pts_s": 103.0,
+              "seed_ids_reported": 0,
+              "source_frame_index": 2,
+              "visible_ids_reported": 1
+            }
+          ],
+          "scope": "restart_probe_reported_steps",
+          "status": "available"
+        },
+        "observation_sha256": "265f703682a684b3ddf99e7359d65ccfa255c4a0bdfb42009fca33c1ac1c406a",
+        "seq": 5,
+        "tool": "inspect_probe_steps"
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_restart"
+          },
+          {
+            "action": "inspect",
+            "reason": "resolve_question",
+            "target": "inspect_removal"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 101.0,
+                "seed_ids_reported": 1,
+                "source_frame_index": 0,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 102.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 1,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 103.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 1
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "15c2491b39ecc2bc5df7cd3055df417bc585cda538f9dce0365405d9a27cddda",
+        "remaining_inspections": 1,
+        "remaining_model_decisions": 2,
+        "seq": 6
+      },
+      {
+        "authority": "model",
+        "decision": {
+          "action": "inspect",
+          "reason": "resolve_question",
+          "target": "inspect_restart"
+        },
+        "event": "decision",
+        "failure_category": null,
+        "index": null,
+        "seq": 7,
+        "valid": true
+      },
+      {
+        "event": "inspection_request",
+        "seq": 8,
+        "tool": "inspect_restart"
+      },
+      {
+        "event": "feedback",
+        "observation": {
+          "measurements": [
+            {
+              "capacity": 4,
+              "status": "FAIL"
+            }
+          ],
+          "reason": "other",
+          "scope": "historical_restart",
+          "status": "available"
+        },
+        "observation_sha256": "5cd6bee38e89a8e873b89df72e247785b4dfedc7853b9b2f14e2d2355520f101",
+        "seq": 9,
+        "tool": "inspect_restart"
+      },
+      {
+        "case": "S08",
+        "choices": [
+          {
+            "action": "needs_human",
+            "reason": "insufficient_evidence",
+            "target": null
+          },
+          {
+            "action": "select_diagnosis",
+            "reason": "observed_support",
+            "target": "other_restart_failure"
+          }
+        ],
+        "event": "model_request",
+        "initial": {
+          "gate_receipt_status": "FAIL",
+          "scope": "historical_Q1"
+        },
+        "observations": {
+          "inspect_probe_steps": {
+            "rows": [
+              {
+                "probe_index": 0,
+                "pts_s": 101.0,
+                "seed_ids_reported": 1,
+                "source_frame_index": 0,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 1,
+                "pts_s": 102.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 1,
+                "visible_ids_reported": 1
+              },
+              {
+                "probe_index": 2,
+                "pts_s": 103.0,
+                "seed_ids_reported": 0,
+                "source_frame_index": 2,
+                "visible_ids_reported": 1
+              }
+            ],
+            "scope": "restart_probe_reported_steps",
+            "status": "available"
+          },
+          "inspect_restart": {
+            "measurements": [
+              {
+                "capacity": 4,
+                "status": "FAIL"
+              }
+            ],
+            "reason": "other",
+            "scope": "historical_restart",
+            "status": "available"
+          }
+        },
+        "packet_sha256": "7b4c16a54a70e957cfa8ae48812e5b92b93d8103b742f40248e6a22dd1478344",
+        "remaining_inspections": 0,
+        "remaining_model_decisions": 1,
+        "seq": 10
+      },
+      {
+        "authority": "model",
+        "decision": null,
+        "event": "decision",
+        "failure_category": "INVALID_MENU",
+        "index": null,
+        "seq": 11,
+        "valid": false
+      }
+    ],
+    "supported_success": false,
+    "verified": true
+  }
+}
