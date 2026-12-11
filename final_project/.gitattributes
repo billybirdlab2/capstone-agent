@@ -1,0 +1,2 @@
+# Preserve source-record checksums across Git installations, including core.autocrlf.
+* -text

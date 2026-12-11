@@ -45,3 +45,16 @@ Full walkthrough: the Lab 4 tutorial (Claude Code edition), Parts A–H.
 - [Reproduction instructions](reports/README_Lab5_Reproduction.md)
 - [Lab 5 evaluation analysis](reports/lab5-final-analysis.md)
 - [Research plan](reports/Research_Plan.md)
+
+<!-- ME295_FINAL_PROJECT_START -->
+## Final project: Claude as a research investigator
+
+William Welch · AM/ME/CE 295 · December 2026
+
+- [Final IEEE paper and AI Use Declaration](final_project/paper/William_Welch_ME295_Final_Paper.pdf)
+- [Research code, results, and run instructions](final_project/README.md)
+- [Interactive demo walkthrough](final_project/DEMO_GUIDE.md)
+- [Completed reliability audit](final_project/audit/MAST_AUDIT_PUBLIC.csv)
+
+Reproduce from a checkout with `cd final_project && bash reproduce.sh`.
+<!-- ME295_FINAL_PROJECT_END -->

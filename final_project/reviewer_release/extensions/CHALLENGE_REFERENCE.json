@@ -1,0 +1,9 @@
+{
+  "scope": "Design oracle for synthetic cases; not human-reviewed physical-tracking truth. Frozen before fresh execution. Never include in model packets.",
+  "cases": {
+    "D01":{"diagnosis":"native_output_empty","required":["native","export"],"next_check":"rerun_native_off_refresh"},
+    "D02":{"diagnosis":"export_drop","required":["native","export"],"next_check":"trace_writer_input_to_disk"},
+    "D03":{"diagnosis":"frame_mismatch","required":["native","alignment"],"next_check":"verify_frame_identity_mapping"},
+    "D04":{"diagnosis":"needs_human","required":["native","export"],"next_check":"recover_missing_receipts"}
+  }
+}

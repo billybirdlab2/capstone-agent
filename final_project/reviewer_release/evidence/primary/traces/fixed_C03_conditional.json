@@ -1,0 +1,71 @@
+{
+  "final": {
+    "case_id": "C03",
+    "evidence_scope": "archived_case_route_counts_only",
+    "mode": "fixed",
+    "model_calls": 0,
+    "outcome": "SELECTED",
+    "policy": "conditional",
+    "protocol_sha256": "696f1908b28620fcde8b0b1a6865e2e1ae17c9353dcfc160a22ad13151be5030",
+    "selected_artifact_sha256": "4edf5d7f8e40750658d9d03c3ef2324905e1c39a0b1ae69ef9ed15a6e9d0184f",
+    "selected_route": "dino",
+    "stop_reason": "available_evidence",
+    "tool_calls": 1,
+    "valid_model_decisions": 0
+  },
+  "steps": [
+    {
+      "artifact_sha256": "0551673b3fb59ab61c50643c82b2774a6b80204c076a1830f73e39d733961537",
+      "event": "initial",
+      "execution": "cached_projection_cpu_summary",
+      "numeric_observation": {
+        "count": 0,
+        "eligible": false,
+        "status": "available"
+      },
+      "receipt_sha256": "2375fb3c6f64f1db4e620bd19347ea86311a8ee92721a3ad69b010f194b6fce2",
+      "route": "native",
+      "seq": 0
+    },
+    {
+      "decision": {
+        "action": "inspect",
+        "reason": "check_alternative",
+        "target": "dino"
+      },
+      "event": "decision",
+      "live_model_attempt": false,
+      "receipt_sha256": "6698a4c3a9cbc7948d16c8f4eb911efdad218fa12227fe616411cfae54c04b92",
+      "reported_model": null,
+      "seq": 1,
+      "valid": true
+    },
+    {
+      "action": "inspect",
+      "artifact_sha256": "4edf5d7f8e40750658d9d03c3ef2324905e1c39a0b1ae69ef9ed15a6e9d0184f",
+      "event": "tool",
+      "execution": "cached_projection_cpu_summary",
+      "numeric_observation": {
+        "count": 4,
+        "eligible": true,
+        "status": "available"
+      },
+      "receipt_sha256": "e9364dc083d98afa195319eb324cc4c9a15aa742218a6e134af9e6af8566230e",
+      "route": "dino",
+      "seq": 2
+    },
+    {
+      "decision": {
+        "action": "select",
+        "reason": "available_evidence",
+        "target": "dino"
+      },
+      "event": "decision",
+      "live_model_attempt": false,
+      "receipt_sha256": "f9f9ad2c3bee7fa1bb81639ce78eec8e59c135e7be3099ae4856364bd0efcb00",
+      "reported_model": null,
+      "seq": 3,
+      "valid": true
+    }
+  ]
+}

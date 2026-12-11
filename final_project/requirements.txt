@@ -1,0 +1,3 @@
+# Python 3.9+ standard library. There are no third-party Python packages to install.
+# Node.js enables one optional browser-checker parity test; all other study checks use Python.
+# Rebuilding the paper from LaTeX has separate optional requirements (see paper/).

@@ -1,0 +1,30 @@
+{
+  "attempted": 168,
+  "baselines_successful": 17,
+  "baselines_verified": 17,
+  "failures": [],
+  "integrity_failures": 0,
+  "mode": "fresh",
+  "protocol_sha256": "39816b1d2fc9a860f4c3b0db24956bfd8dc13c21ef708b8c87ac8c2cc264d35d",
+  "provenance": {
+    "claude_cli_version": "2.1.332 (Claude Code)",
+    "cli_binary_sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+    "latest_historical_stop": null,
+    "pilot": "PASS",
+    "pilot_archive_sha256": "86997b07ba92da867137ef5c3a20b9c98b2d6b5adb96480a32fac0fe9b535238",
+    "pilot_ledger_head": "641ffaaf76ada17a21e2168ed40674be6eb679bdd36faf7b0e614d4e1e81d0f3",
+    "pilot_slots": [
+      "T0001",
+      "T0002",
+      "T0003",
+      "T0004"
+    ],
+    "qualification": "PASS",
+    "qualification_packets_sha256": "c49906d79e59f3bfec9364bcb7d87ae626ddf421fdf31db08cccf64c3f9b697c"
+  },
+  "review": "Independent local replay and private-reference comparison. Human MAST review pending.",
+  "scheduled": 168,
+  "status": "COMPLETE",
+  "successful": 44,
+  "verified": 168
+}

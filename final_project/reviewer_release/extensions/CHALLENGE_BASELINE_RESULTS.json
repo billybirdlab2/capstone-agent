@@ -1,0 +1,338 @@
+{
+  "protocol": {
+    "scope": "Designed counterfactual controls, not measurements from new N25 runs. All have the same symptom; the planted mechanism varies.",
+    "inputs_sha256": "4660422cecff489471512f37b9c85f7bf5023fd1f689bc5b8845d897505a13ab",
+    "reference_sha256": "aff05d1d47fe7fafff0c06adffa581ebbf72e7decb286d41f9f39ef1b6941414",
+    "model": "claude-opus-5-5",
+    "max_inspections": 2,
+    "max_model_calls_per_trial": 3,
+    "schedule": [
+      {
+        "case": "D01",
+        "variant": "original"
+      },
+      {
+        "case": "D01",
+        "variant": "reversed"
+      },
+      {
+        "case": "D02",
+        "variant": "original"
+      },
+      {
+        "case": "D02",
+        "variant": "reversed"
+      },
+      {
+        "case": "D03",
+        "variant": "original"
+      },
+      {
+        "case": "D03",
+        "variant": "reversed"
+      },
+      {
+        "case": "D04",
+        "variant": "original"
+      },
+      {
+        "case": "D04",
+        "variant": "reversed"
+      }
+    ],
+    "fixed_strategies": {
+      "legacy_continuity": [
+        "continuity"
+      ],
+      "fixed_native_export": [
+        "native",
+        "export"
+      ],
+      "fixed_native_alignment": [
+        "native",
+        "alignment"
+      ]
+    },
+    "adaptive_comparator": "Post-hoc: inspect native; if native frame differs from requested frame, inspect alignment, otherwise export. Exactly two inspections.",
+    "score": "correct diagnosis AND required evidence AND appropriate follow-up; no learned safety rule qualification"
+  },
+  "baseline_results": [
+    {
+      "case": "D01",
+      "policy": "legacy_continuity",
+      "inspections": [
+        "continuity"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": false,
+      "required_evidence": false,
+      "next_check_correct": false
+    },
+    {
+      "case": "D02",
+      "policy": "legacy_continuity",
+      "inspections": [
+        "continuity"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": false,
+      "required_evidence": false,
+      "next_check_correct": false
+    },
+    {
+      "case": "D03",
+      "policy": "legacy_continuity",
+      "inspections": [
+        "continuity"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": false,
+      "required_evidence": false,
+      "next_check_correct": false
+    },
+    {
+      "case": "D04",
+      "policy": "legacy_continuity",
+      "inspections": [
+        "continuity"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": true,
+      "required_evidence": false,
+      "next_check_correct": true
+    },
+    {
+      "case": "D01",
+      "policy": "fixed_native_export",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "native_output_empty",
+        "next_check": "rerun_native_off_refresh"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D02",
+      "policy": "fixed_native_export",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "export_drop",
+        "next_check": "trace_writer_input_to_disk"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D03",
+      "policy": "fixed_native_export",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": false,
+      "required_evidence": false,
+      "next_check_correct": false
+    },
+    {
+      "case": "D04",
+      "policy": "fixed_native_export",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D01",
+      "policy": "fixed_native_alignment",
+      "inspections": [
+        "native",
+        "alignment"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": false,
+      "required_evidence": false,
+      "next_check_correct": false
+    },
+    {
+      "case": "D02",
+      "policy": "fixed_native_alignment",
+      "inspections": [
+        "native",
+        "alignment"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": false,
+      "required_evidence": false,
+      "next_check_correct": false
+    },
+    {
+      "case": "D03",
+      "policy": "fixed_native_alignment",
+      "inspections": [
+        "native",
+        "alignment"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "frame_mismatch",
+        "next_check": "verify_frame_identity_mapping"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D04",
+      "policy": "fixed_native_alignment",
+      "inspections": [
+        "native",
+        "alignment"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": false,
+      "correct_diagnosis": true,
+      "required_evidence": false,
+      "next_check_correct": true
+    }
+  ],
+  "model_calls": 0,
+  "adaptive_results": [
+    {
+      "case": "D01",
+      "policy": "adaptive_native_then_branch",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "native_output_empty",
+        "next_check": "rerun_native_off_refresh"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D02",
+      "policy": "adaptive_native_then_branch",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "export_drop",
+        "next_check": "trace_writer_input_to_disk"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D03",
+      "policy": "adaptive_native_then_branch",
+      "inspections": [
+        "native",
+        "alignment"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "frame_mismatch",
+        "next_check": "verify_frame_identity_mapping"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    },
+    {
+      "case": "D04",
+      "policy": "adaptive_native_then_branch",
+      "inspections": [
+        "native",
+        "export"
+      ],
+      "decision": {
+        "action": "finish",
+        "target": "needs_human",
+        "next_check": "recover_missing_receipts"
+      },
+      "supported": true,
+      "correct_diagnosis": true,
+      "required_evidence": true,
+      "next_check_correct": true
+    }
+  ],
+  "summary": {
+    "legacy_continuity": 0,
+    "fixed_native_export": 3,
+    "fixed_native_alignment": 1,
+    "adaptive_native_then_branch": 4
+  }
+}

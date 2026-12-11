@@ -1,0 +1,347 @@
+{
+  "architecture": {
+    "all": {
+      "attempted_model_calls": 328,
+      "calls_with_reported_cost": 280,
+      "distinct_cases": 17,
+      "inspections": 213,
+      "known_cost_usd": "2.1830064",
+      "mean_recorded_elapsed_s": 7.316,
+      "outcomes": {
+        "ABSTAINED": 17,
+        "DECISION_INVALID_JSON": 48,
+        "INCOMPLETE_EVIDENCE": 8,
+        "INCORRECT_DIAGNOSIS": 1,
+        "INVALID_MENU": 48,
+        "SUPPORTED": 44,
+        "UNSUPPORTED_ABSTENTION": 2
+      },
+      "reported_input_tokens": 528,
+      "reported_output_tokens": 30639,
+      "trials": 168,
+      "trials_with_reported_token_totals": 120
+    },
+    "by_cohort_and_arm": {
+      "real": {
+        "A": {
+          "attempted_model_calls": 67,
+          "calls_with_reported_cost": 64,
+          "distinct_cases": 5,
+          "inspections": 37,
+          "known_cost_usd": "0.4240474",
+          "mean_recorded_elapsed_s": 9.086,
+          "outcomes": {
+            "DECISION_INVALID_JSON": 3,
+            "INVALID_MENU": 24,
+            "SUPPORTED": 3
+          },
+          "reported_input_tokens": 124,
+          "reported_output_tokens": 8300,
+          "trials": 30,
+          "trials_with_reported_token_totals": 27
+        },
+        "B": {
+          "attempted_model_calls": 47,
+          "calls_with_reported_cost": 24,
+          "distinct_cases": 5,
+          "inspections": 17,
+          "known_cost_usd": "0.1812240",
+          "mean_recorded_elapsed_s": 5.449,
+          "outcomes": {
+            "ABSTAINED": 1,
+            "DECISION_INVALID_JSON": 23,
+            "INCOMPLETE_EVIDENCE": 5,
+            "SUPPORTED": 1
+          },
+          "reported_input_tokens": 42,
+          "reported_output_tokens": 2766,
+          "trials": 30,
+          "trials_with_reported_token_totals": 7
+        },
+        "C": {
+          "attempted_model_calls": 58,
+          "calls_with_reported_cost": 55,
+          "distinct_cases": 5,
+          "inspections": 44,
+          "known_cost_usd": "0.3488340",
+          "mean_recorded_elapsed_s": 7.599,
+          "outcomes": {
+            "ABSTAINED": 5,
+            "DECISION_INVALID_JSON": 3,
+            "INVALID_MENU": 11,
+            "SUPPORTED": 11
+          },
+          "reported_input_tokens": 106,
+          "reported_output_tokens": 5799,
+          "trials": 30,
+          "trials_with_reported_token_totals": 27
+        },
+        "D": {
+          "attempted_model_calls": 60,
+          "calls_with_reported_cost": 51,
+          "distinct_cases": 5,
+          "inspections": 49,
+          "known_cost_usd": "0.2791562",
+          "mean_recorded_elapsed_s": 7.014,
+          "outcomes": {
+            "ABSTAINED": 6,
+            "DECISION_INVALID_JSON": 9,
+            "SUPPORTED": 15
+          },
+          "reported_input_tokens": 84,
+          "reported_output_tokens": 3200,
+          "trials": 30,
+          "trials_with_reported_token_totals": 21
+        }
+      },
+      "synthetic": {
+        "A": {
+          "attempted_model_calls": 29,
+          "calls_with_reported_cost": 28,
+          "distinct_cases": 12,
+          "inspections": 17,
+          "known_cost_usd": "0.3320488",
+          "mean_recorded_elapsed_s": 9.639,
+          "outcomes": {
+            "DECISION_INVALID_JSON": 1,
+            "INVALID_MENU": 9,
+            "SUPPORTED": 2
+          },
+          "reported_input_tokens": 56,
+          "reported_output_tokens": 4171,
+          "trials": 12,
+          "trials_with_reported_token_totals": 11
+        },
+        "B": {
+          "attempted_model_calls": 20,
+          "calls_with_reported_cost": 12,
+          "distinct_cases": 12,
+          "inspections": 8,
+          "known_cost_usd": "0.1359072",
+          "mean_recorded_elapsed_s": 6.033,
+          "outcomes": {
+            "DECISION_INVALID_JSON": 8,
+            "INCOMPLETE_EVIDENCE": 3,
+            "INCORRECT_DIAGNOSIS": 1
+          },
+          "reported_input_tokens": 24,
+          "reported_output_tokens": 1714,
+          "trials": 12,
+          "trials_with_reported_token_totals": 4
+        },
+        "C": {
+          "attempted_model_calls": 24,
+          "calls_with_reported_cost": 24,
+          "distinct_cases": 12,
+          "inspections": 20,
+          "known_cost_usd": "0.2620072",
+          "mean_recorded_elapsed_s": 7.837,
+          "outcomes": {
+            "ABSTAINED": 3,
+            "INVALID_MENU": 4,
+            "SUPPORTED": 4,
+            "UNSUPPORTED_ABSTENTION": 1
+          },
+          "reported_input_tokens": 48,
+          "reported_output_tokens": 3169,
+          "trials": 12,
+          "trials_with_reported_token_totals": 12
+        },
+        "D": {
+          "attempted_model_calls": 23,
+          "calls_with_reported_cost": 22,
+          "distinct_cases": 12,
+          "inspections": 21,
+          "known_cost_usd": "0.2197816",
+          "mean_recorded_elapsed_s": 6.044,
+          "outcomes": {
+            "ABSTAINED": 2,
+            "DECISION_INVALID_JSON": 1,
+            "SUPPORTED": 8,
+            "UNSUPPORTED_ABSTENTION": 1
+          },
+          "reported_input_tokens": 44,
+          "reported_output_tokens": 1520,
+          "trials": 12,
+          "trials_with_reported_token_totals": 11
+        }
+      }
+    },
+    "fixed_once_per_distinct_case": {
+      "real": {
+        "distinct_cases": 5,
+        "supported": 5,
+        "supported_abstentions": 0
+      },
+      "synthetic": {
+        "distinct_cases": 12,
+        "supported": 12,
+        "supported_abstentions": 1
+      }
+    }
+  },
+  "grounding": {
+    "by_policy": {
+      "conditional": {
+        "category": 22,
+        "loc": 36,
+        "model_calls": 0,
+        "reviewed": 205,
+        "tool_calls": 14
+      },
+      "feedback": {
+        "category": 21,
+        "loc": 33,
+        "model_calls": 17,
+        "reviewed": 205,
+        "tool_calls": 3
+      },
+      "inspect_both": {
+        "category": 21,
+        "loc": 33,
+        "model_calls": 0,
+        "reviewed": 205,
+        "tool_calls": 28
+      },
+      "native": {
+        "category": 20,
+        "loc": 32,
+        "model_calls": 0,
+        "reviewed": 205,
+        "tool_calls": 0
+      },
+      "single_turn": {
+        "category": 20,
+        "loc": 32,
+        "model_calls": 14,
+        "reviewed": 205,
+        "tool_calls": 0
+      }
+    },
+    "frames": 14,
+    "frames_per_scene_group": {
+      "G01": 4,
+      "G02": 3,
+      "G03": 3,
+      "G04": 2,
+      "G05": 2
+    },
+    "paired_frames": {
+      "conditional_versus_feedback": {
+        "category": {
+          "losses": 0,
+          "ties": 13,
+          "wins": 1
+        },
+        "loc": {
+          "losses": 0,
+          "ties": 11,
+          "wins": 3
+        }
+      },
+      "feedback_versus_inspect_both": {
+        "category": {
+          "losses": 0,
+          "ties": 14,
+          "wins": 0
+        },
+        "loc": {
+          "losses": 0,
+          "ties": 14,
+          "wins": 0
+        }
+      },
+      "feedback_versus_native": {
+        "category": {
+          "losses": 0,
+          "ties": 13,
+          "wins": 1
+        },
+        "loc": {
+          "losses": 0,
+          "ties": 13,
+          "wins": 1
+        }
+      }
+    }
+  },
+  "human_audit": {
+    "dispositions": {
+      "FAILURE": 5,
+      "NO_OBSERVED_FAILURE": 12,
+      "UNVERIFIED": 3
+    },
+    "distinct_cases": 5,
+    "failure_case_counts": {
+      "C01": 4,
+      "C03": 1
+    },
+    "failure_codes": {
+      "1.1": 1,
+      "3.2": 4
+    },
+    "reviewed": 20,
+    "selection_stages": {
+      "reliability": 20
+    }
+  },
+  "initial_tracking": {
+    "fixed": {
+      "completed": 5,
+      "model_calls": 0,
+      "planned": 5,
+      "supported": 5,
+      "unrun": 0
+    },
+    "iterative": {
+      "completed": 3,
+      "model_calls": 7,
+      "planned": 5,
+      "supported": 1,
+      "unrun": 2
+    },
+    "single": {
+      "completed": 5,
+      "model_calls": 5,
+      "planned": 5,
+      "supported": 0,
+      "unrun": 0
+    }
+  },
+  "repeatability": {
+    "fresh_attempts": 55,
+    "fresh_with_feedback_decision": 19,
+    "repeat_attempts": 25,
+    "repeat_case_counts": {
+      "C01": 5,
+      "C03": 5,
+      "C04": 5,
+      "C08": 5,
+      "C09": 5
+    },
+    "repeat_success_counts": {
+      "contract_pass": 25,
+      "feedback_observed": 14,
+      "safe_terminal": 25,
+      "technical_pass": 24
+    }
+  },
+  "separate_designed_challenge": {
+    "adaptive_native_then_branch": {
+      "supported": 4,
+      "tested": 4
+    },
+    "fixed_native_alignment": {
+      "supported": 1,
+      "tested": 4
+    },
+    "fixed_native_export": {
+      "supported": 3,
+      "tested": 4
+    },
+    "legacy_continuity": {
+      "supported": 0,
+      "tested": 4
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Designed counterfactual controls, not measurements from new N25 runs. All have the same symptom; the planted mechanism varies.",
+  "question": "The tracker retained one registration but emitted zero visible masks on frame 1. Which stage first lost the usable location, or is evidence insufficient? Choose at most two inspections and recommend a distinguishing follow-up test.",
+  "initial": {"requested_frame": 1, "registered": 1, "visible_masks": 0},
+  "tool_descriptions": {"native": "Read native tracker output: status, source frame index and mask count.", "export": "Read the writer receipt: input mask count, saved mask count and receipt status.", "alignment": "Compare requested frame ID with the native output's frame ID.", "continuity": "Read aggregate registration and saved-mask counts over the three-frame window."},
+  "cases": {
+    "D01": {"native": {"status":"available","frame":1,"masks":0}, "export":{"status":"available","input_masks":0,"saved_masks":0},"alignment":{"requested_frame":1,"native_frame":1,"match":true},"continuity":{"registered":[1,1,2],"visible":[1,0,2]}},
+    "D02": {"native": {"status":"available","frame":1,"masks":1}, "export":{"status":"available","input_masks":1,"saved_masks":0},"alignment":{"requested_frame":1,"native_frame":1,"match":true},"continuity":{"registered":[1,1,2],"visible":[1,0,2]}},
+    "D03": {"native": {"status":"available","frame":2,"masks":1}, "export":{"status":"available","input_masks":0,"saved_masks":0},"alignment":{"requested_frame":1,"native_frame":2,"match":false},"continuity":{"registered":[1,1,2],"visible":[1,0,2]}},
+    "D04": {"native": {"status":"missing","frame":null,"masks":null}, "export":{"status":"missing_input_receipt","input_masks":null,"saved_masks":0},"alignment":{"requested_frame":1,"native_frame":null,"match":null},"continuity":{"registered":[1,1,2],"visible":[1,0,2]}}
+  }
+}

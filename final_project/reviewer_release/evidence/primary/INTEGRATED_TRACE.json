@@ -1,0 +1,119 @@
+{
+  "case": "C09",
+  "category": "",
+  "first": {
+    "choices": [
+      [
+        "needs_human",
+        null
+      ],
+      [
+        "inspect",
+        "remove"
+      ],
+      [
+        "inspect",
+        "restart"
+      ]
+    ],
+    "decision": {
+      "action": "inspect",
+      "reason": "check_alternative",
+      "target": "remove"
+    },
+    "history": [],
+    "model": "claude-opus-5-5",
+    "observed": {
+      "gate": {
+        "checks_blocked": 1,
+        "checks_failed": 0,
+        "checks_passed": 0,
+        "eligible": false,
+        "status": "available"
+      }
+    },
+    "receipt_sha256": "69f2dcb0653014d12015ea80f476ec92c190771dc401e8668c353478af8f805b",
+    "remaining_actions": 3,
+    "step": 1,
+    "valid": true
+  },
+  "loc": "",
+  "outcome": "SELECTED",
+  "protocol_sha256": "696f1908b28620fcde8b0b1a6865e2e1ae17c9353dcfc160a22ad13151be5030",
+  "reviewed": "",
+  "route": "remove",
+  "second": {
+    "choices": [
+      [
+        "needs_human",
+        null
+      ],
+      [
+        "select",
+        "remove"
+      ],
+      [
+        "inspect",
+        "restart"
+      ]
+    ],
+    "decision": {
+      "action": "select",
+      "reason": "available_evidence",
+      "target": "remove"
+    },
+    "history": [
+      {
+        "action": "inspect",
+        "result": {
+          "checks_blocked": 0,
+          "checks_failed": 0,
+          "checks_passed": 5,
+          "eligible": true,
+          "status": "available"
+        },
+        "target": "remove"
+      }
+    ],
+    "model": "claude-opus-5-5",
+    "observed": {
+      "gate": {
+        "checks_blocked": 1,
+        "checks_failed": 0,
+        "checks_passed": 0,
+        "eligible": false,
+        "status": "available"
+      },
+      "remove": {
+        "checks_blocked": 0,
+        "checks_failed": 0,
+        "checks_passed": 5,
+        "eligible": true,
+        "status": "available"
+      }
+    },
+    "receipt_sha256": "e81cb548c9ed22c72134a781d3765bc1724ec53a4458c0155681c5a2c2539bf7",
+    "remaining_actions": 2,
+    "step": 3,
+    "valid": true
+  },
+  "selection_rule": "first qualifying adjacent sequence in audit index order; illustration only",
+  "source_trace_sha256": "4a0cefe6e3141e013d2bd2c4beb799e1deb6b5cffbd620ceb548bce86edff290",
+  "stage": "diagnose",
+  "status": "VERIFIED_FRESH_FEEDBACK",
+  "tool": {
+    "action": "inspect",
+    "artifact_sha256": "64ef834f1087185d6ffe5029eea87b11afd50e0559403d3643d1da32d352bc85",
+    "observation": {
+      "checks_blocked": 0,
+      "checks_failed": 0,
+      "checks_passed": 5,
+      "eligible": true,
+      "status": "available"
+    },
+    "receipt_sha256": "ba07442dd2deaf194cb933337d0a199db2883c899f1e5200b7d7fca81736c949",
+    "route": "remove",
+    "seq": 2
+  },
+  "trial": "1"
+}

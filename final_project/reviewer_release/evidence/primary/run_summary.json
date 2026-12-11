@@ -1,0 +1,11 @@
+{
+  "fresh_sealed": 54,
+  "observed_statuses": {
+    "SEALED": 141,
+    "SEALED_TECHNICAL_FAILURE": 1
+  },
+  "protocol_sha256": "696f1908b28620fcde8b0b1a6865e2e1ae17c9353dcfc160a22ad13151be5030",
+  "source_sha256": "32ddab0dde01ffe787bb79c14fc092f34ee7c60c1785a1715a5c7e2ada504c76",
+  "temporal": "C09, if present, is one retrospective N25 v1.11 qualification diagnostic; no temporal accuracy measured.",
+  "unit": "Precomputed one-to-one matches to partial reviewed Gold, IoU \u2265 0.5; raw geometry unavailable for this eight-case archive."
+}

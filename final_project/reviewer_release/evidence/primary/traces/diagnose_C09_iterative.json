@@ -1,0 +1,75 @@
+{
+  "final": {
+    "case_id": "C09",
+    "evidence_scope": "retrospective_qualification_receipts_only",
+    "mode": "fresh",
+    "model_calls": 2,
+    "outcome": "SELECTED",
+    "policy": "iterative",
+    "protocol_sha256": "696f1908b28620fcde8b0b1a6865e2e1ae17c9353dcfc160a22ad13151be5030",
+    "selected_artifact_sha256": "64ef834f1087185d6ffe5029eea87b11afd50e0559403d3643d1da32d352bc85",
+    "selected_route": "remove",
+    "stop_reason": "available_evidence",
+    "tool_calls": 1,
+    "valid_model_decisions": 2
+  },
+  "steps": [
+    {
+      "artifact_sha256": "2de94768ed10de7dbb526f356c7ae6e691954c92ea16de4284d8f5d3c7b11c17",
+      "event": "initial",
+      "execution": "cached_projection_cpu_summary",
+      "numeric_observation": {
+        "checks_blocked": 1,
+        "checks_failed": 0,
+        "checks_passed": 0,
+        "eligible": false,
+        "status": "available"
+      },
+      "receipt_sha256": "822f0a07706e72df799d7a53288e2b62ac280c24a0f12f1bb7de3cd4e6cf3b00",
+      "route": "gate",
+      "seq": 0
+    },
+    {
+      "decision": {
+        "action": "inspect",
+        "reason": "check_alternative",
+        "target": "remove"
+      },
+      "event": "decision",
+      "live_model_attempt": true,
+      "receipt_sha256": "69f2dcb0653014d12015ea80f476ec92c190771dc401e8668c353478af8f805b",
+      "reported_model": "claude-opus-5-5",
+      "seq": 1,
+      "valid": true
+    },
+    {
+      "action": "inspect",
+      "artifact_sha256": "64ef834f1087185d6ffe5029eea87b11afd50e0559403d3643d1da32d352bc85",
+      "event": "tool",
+      "execution": "cached_projection_cpu_summary",
+      "numeric_observation": {
+        "checks_blocked": 0,
+        "checks_failed": 0,
+        "checks_passed": 5,
+        "eligible": true,
+        "status": "available"
+      },
+      "receipt_sha256": "ba07442dd2deaf194cb933337d0a199db2883c899f1e5200b7d7fca81736c949",
+      "route": "remove",
+      "seq": 2
+    },
+    {
+      "decision": {
+        "action": "select",
+        "reason": "available_evidence",
+        "target": "remove"
+      },
+      "event": "decision",
+      "live_model_attempt": true,
+      "receipt_sha256": "e81cb548c9ed22c72134a781d3765bc1724ec53a4458c0155681c5a2c2539bf7",
+      "reported_model": "claude-opus-5-5",
+      "seq": 3,
+      "valid": true
+    }
+  ]
+}

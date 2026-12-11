@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ME295 frozen replay and measurement catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","cases","tables","traces","fixtures","sources","tableSources","grounding","failedTurns","originalVerification"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "sources": {"type":"object","additionalProperties":{"$ref":"#/$defs/digest"}},
+    "tableSources": {"type":"object","additionalProperties":{"type":"string"}},
+    "tables": {"type":"object","additionalProperties":{"type":"array","items":{"type":"object","additionalProperties":{"type":"string"}}}},
+    "cases": {"type":"object","additionalProperties":{"$ref":"#/$defs/case"}},
+    "traces": {"type":"object","additionalProperties":{"$ref":"#/$defs/trace"}},
+    "fixtures": {"type":"array","items":{"$ref":"#/$defs/fixture"}},
+    "failedTurns": {"type":"array","items":{"type":"object"}},
+    "grounding": {"type":"array","items":{"type":"object","required":["policy","cases","loc","category","tool_calls","model_calls","reviewed"]}},
+    "originalVerification": {"type":"object"}
+  },
+  "$defs": {
+    "digest":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "strings":{"type":"array","items":{"type":"string"}},
+    "cohort":{"enum":["archived_research","technical_probe","designed_control"]},
+    "case":{
+      "type":"object","additionalProperties":false,
+      "required":["case_id","title","question","cohort","scope","initial_observation","available_inspection_ids","artifact_digests","source_version","data_policy_status"],
+      "properties":{"case_id":{"type":"string"},"title":{"type":"string"},"question":{"type":"string"},"cohort":{"$ref":"#/$defs/cohort"},"scope":{"type":"string"},"initial_observation":{"type":["object","null"]},"available_inspection_ids":{"$ref":"#/$defs/strings"},"artifact_digests":{"type":"array","items":{"$ref":"#/$defs/digest"}},"source_version":{"type":"string"},"data_policy_status":{"type":"string"}}
+    },
+    "trace":{
+      "type":"object","additionalProperties":false,
+      "required":["id","original_id","case_id","policy","model","original_mode","display_mode","protocol_sha256","source","locator","source_file_sha256","source_trace_sha256","projection_sha256","events","final","evaluation","verification_scope"],
+      "properties":{"id":{"type":"string"},"original_id":{"type":"string"},"case_id":{"type":"string"},"policy":{"type":"string"},"model":{"type":["string","null"]},"original_mode":{"enum":["fresh","fixed"]},"display_mode":{"const":"recorded"},"protocol_sha256":{"$ref":"#/$defs/digest"},"source":{"type":"string"},"locator":{"type":"string"},"source_file_sha256":{"$ref":"#/$defs/digest"},"source_trace_sha256":{"anyOf":[{"$ref":"#/$defs/digest"},{"type":"null"}]},"projection_sha256":{"$ref":"#/$defs/digest"},"events":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/event"}},"final":{"type":"object"},"evaluation":{"type":"object","description":"Exact independent CSV row joined by case/stage/policy/trial for primary, case/policy for rich, and slot_id for overnight. Empty strings represent unavailable values."},"verification_scope":{"type":"string"}}
+    },
+    "event":{"type":"object","description":"Source-specific closed shapes are enforced by schemas.py. The original event number is preserved.","required":["seq","event"],"properties":{"seq":{"type":"integer","minimum":0},"event":{"enum":["initial","decision","tool","model_request","inspection_request","feedback"]}}},
+    "fixture":{"type":"object","additionalProperties":false,"required":["id","title","kind","cohort","observations","expected","required_tools","source_sha256"],"properties":{"id":{"type":"string"},"title":{"type":"string"},"kind":{"enum":["qualification","technical_window","saved_window"]},"cohort":{"$ref":"#/$defs/cohort"},"observations":{"type":"object"},"expected":{"type":"string","description":"Independent reference in this offline reviewer package only."},"required_tools":{"$ref":"#/$defs/strings"},"source_sha256":{"$ref":"#/$defs/digest"}}}
+  }
+}
